@@ -1,0 +1,2732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Nuamah's Kitchen – Best Restaurant in Kumasi, Ghana. Affordable, delicious Ghanaian meals. Dine-in, delivery, takeout & kerbside pickup in New Bekwai, Kumasi.">
+<meta name="keywords" content="best restaurant in Kumasi, Ghanaian food, jollof rice, banku tilapia, waakye, Nuamah's Kitchen, food delivery Kumasi">
+<title>Nuamah's Kitchen | Best Restaurant in Kumasi, Ghana</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #C8932A;
+  --gold-light: #F0C060;
+  --gold-pale: #FDF3DC;
+  --dark: #0D0A06;
+  --dark2: #1A1208;
+  --dark3: #251C0D;
+  --warm: #2E1F0A;
+  --text: #F5EDD8;
+  --text-muted: #B8A882;
+  --red: #C0392B;
+  --green: #2E7D32;
+  --border: rgba(200,147,42,0.2);
+  --card-bg: rgba(30,20,8,0.85);
+  --radius: 16px;
+  --radius-sm: 10px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--dark);
+  color:var(--text);
+  overflow-x:hidden;
+}
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar{width:6px;}
+::-webkit-scrollbar-track{background:var(--dark2);}
+::-webkit-scrollbar-thumb{background:var(--gold);border-radius:3px;}
+
+/* ─── NAV ─── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  padding:16px 5%;
+  display:flex;align-items:center;justify-content:space-between;
+  transition:all .4s ease;
+  background:transparent;
+}
+nav.scrolled{
+  background:rgba(13,10,6,0.96);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  padding:12px 5%;
+}
+.nav-logo{
+  font-family:'Playfair Display',serif;
+  font-size:1.5rem;font-weight:700;
+  color:var(--gold-light);
+  letter-spacing:1px;
+}
+.nav-logo span{color:var(--text);font-style:italic;}
+.nav-links{display:flex;gap:28px;list-style:none;}
+.nav-links a{
+  color:var(--text-muted);font-size:.875rem;font-weight:500;
+  text-decoration:none;letter-spacing:.5px;
+  transition:color .3s;
+}
+.nav-links a:hover{color:var(--gold-light);}
+.nav-cta{
+  background:var(--gold);color:var(--dark);
+  padding:10px 22px;border-radius:50px;
+  font-weight:600;font-size:.875rem;
+  text-decoration:none;letter-spacing:.5px;
+  transition:all .3s;
+  white-space:nowrap;
+}
+.nav-cta:hover{background:var(--gold-light);transform:translateY(-1px);}
+.nav-burger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;}
+.nav-burger span{width:24px;height:2px;background:var(--text);border-radius:2px;transition:.3s;}
+.mobile-menu{
+  display:none;position:fixed;top:0;left:0;right:0;bottom:0;
+  background:var(--dark);z-index:999;
+  flex-direction:column;align-items:center;justify-content:center;gap:32px;
+}
+.mobile-menu.open{display:flex;}
+.mobile-menu a{
+  font-family:'Playfair Display',serif;
+  font-size:2rem;color:var(--text);text-decoration:none;
+  transition:color .3s;
+}
+.mobile-menu a:hover{color:var(--gold);}
+.mobile-close{
+  position:absolute;top:24px;right:5%;
+  background:none;border:none;color:var(--text);
+  font-size:2rem;cursor:pointer;
+}
+
+/* ─── HERO ─── */
+#hero{
+  position:relative;height:100vh;min-height:700px;
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;text-align:center;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse at 60% 40%, rgba(200,147,42,.12) 0%, transparent 60%),
+    radial-gradient(ellipse at 20% 70%, rgba(192,57,43,.08) 0%, transparent 50%),
+    linear-gradient(to bottom, rgba(13,10,6,.3) 0%, rgba(13,10,6,.7) 60%, rgba(13,10,6,1) 100%),
+    url('https://images.unsplash.com/photo-1567364816519-cbc9c4ffe1eb?w=1600&q=80') center/cover no-repeat;
+}
+.hero-content{
+  position:relative;z-index:2;
+  max-width:820px;padding:0 20px;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(200,147,42,.15);border:1px solid var(--border);
+  padding:8px 18px;border-radius:50px;
+  font-size:.8rem;font-weight:500;color:var(--gold-light);
+  letter-spacing:1px;text-transform:uppercase;
+  margin-bottom:28px;
+  animation:fadeUp .8s ease forwards;opacity:0;
+}
+.stars-small{color:var(--gold);font-size:.9rem;}
+.hero-headline{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2.4rem,6vw,4.2rem);
+  font-weight:900;line-height:1.1;
+  color:var(--text);
+  margin-bottom:22px;
+  animation:fadeUp .8s .2s ease forwards;opacity:0;
+}
+.hero-headline em{color:var(--gold-light);font-style:italic;}
+.hero-sub{
+  font-size:clamp(1rem,2vw,1.2rem);
+  color:var(--text-muted);line-height:1.7;
+  max-width:560px;margin:0 auto 40px;
+  animation:fadeUp .8s .4s ease forwards;opacity:0;
+}
+.hero-buttons{
+  display:flex;flex-wrap:wrap;gap:14px;justify-content:center;
+  animation:fadeUp .8s .6s ease forwards;opacity:0;
+}
+.btn-primary{
+  background:var(--gold);color:var(--dark);
+  padding:14px 32px;border-radius:50px;
+  font-weight:700;font-size:1rem;
+  text-decoration:none;letter-spacing:.3px;
+  border:none;cursor:pointer;
+  transition:all .3s;display:inline-flex;align-items:center;gap:8px;
+}
+.btn-primary:hover{background:var(--gold-light);transform:translateY(-2px);box-shadow:0 12px 40px rgba(200,147,42,.35);}
+.btn-outline{
+  background:transparent;color:var(--text);
+  padding:14px 32px;border-radius:50px;
+  font-weight:600;font-size:1rem;
+  text-decoration:none;
+  border:1.5px solid rgba(245,237,216,.3);
+  cursor:pointer;transition:all .3s;
+}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-2px);}
+.btn-call{
+  background:transparent;color:var(--text-muted);
+  padding:14px 26px;border-radius:50px;
+  font-weight:500;font-size:1rem;
+  text-decoration:none;
+  border:1.5px solid rgba(184,168,130,.2);
+  cursor:pointer;transition:all .3s;
+  display:inline-flex;align-items:center;gap:8px;
+}
+.btn-call:hover{color:var(--text);border-color:var(--text-muted);}
+.hero-scroll{
+  position:absolute;bottom:36px;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  color:var(--text-muted);font-size:.75rem;letter-spacing:2px;text-transform:uppercase;
+  animation:bounce 2s infinite;
+}
+.hero-scroll-line{width:1px;height:40px;background:linear-gradient(to bottom,var(--gold),transparent);}
+
+/* ─── TRUST BAR ─── */
+.trust-bar{
+  background:var(--dark3);
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  padding:20px 5%;
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:32px;
+}
+.trust-item{
+  display:flex;align-items:center;gap:10px;
+  color:var(--text-muted);font-size:.875rem;font-weight:500;
+}
+.trust-icon{font-size:1.3rem;}
+.trust-item strong{color:var(--gold-light);}
+
+/* ─── SECTIONS ─── */
+section{padding:90px 5%;}
+.section-label{
+  display:inline-flex;align-items:center;gap:8px;
+  color:var(--gold);font-size:.8rem;font-weight:600;
+  letter-spacing:2px;text-transform:uppercase;
+  margin-bottom:14px;
+}
+.section-label::before,.section-label::after{
+  content:'';display:block;width:24px;height:1px;background:var(--gold);
+}
+h2.section-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2rem,4vw,3rem);
+  font-weight:900;line-height:1.15;
+  color:var(--text);margin-bottom:16px;
+}
+h2.section-title em{color:var(--gold-light);font-style:italic;}
+.section-desc{
+  color:var(--text-muted);font-size:1.05rem;
+  line-height:1.8;max-width:580px;
+}
+.text-center{text-align:center;}
+.text-center .section-desc{margin:0 auto;}
+
+/* ─── FEATURES ─── */
+#features{background:var(--dark2);}
+.features-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:24px;margin-top:56px;
+}
+.feature-card{
+  background:var(--card-bg);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:32px 28px;
+  transition:all .4s ease;
+  position:relative;overflow:hidden;
+}
+.feature-card::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(200,147,42,.08),transparent);
+  opacity:0;transition:.4s;
+}
+.feature-card:hover{transform:translateY(-6px);border-color:rgba(200,147,42,.5);}
+.feature-card:hover::before{opacity:1;}
+.feature-icon{
+  width:56px;height:56px;border-radius:14px;
+  background:rgba(200,147,42,.12);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.6rem;margin-bottom:20px;
+  border:1px solid var(--border);
+}
+.feature-card h3{
+  font-family:'Playfair Display',serif;
+  font-size:1.15rem;font-weight:700;
+  color:var(--text);margin-bottom:10px;
+}
+.feature-card p{color:var(--text-muted);font-size:.9rem;line-height:1.7;}
+
+/* ─── TODAY'S SPECIAL ─── */
+#special{
+  background:linear-gradient(135deg,var(--dark2) 0%,var(--warm) 100%);
+  position:relative;overflow:hidden;
+}
+#special::before{
+  content:'';position:absolute;
+  width:500px;height:500px;border-radius:50%;
+  background:radial-gradient(circle,rgba(200,147,42,.12),transparent);
+  top:-100px;right:-100px;
+}
+.special-inner{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:60px;align-items:center;
+}
+.special-content .section-label{margin-bottom:20px;}
+.special-content h2{margin-bottom:16px;}
+.special-content p{color:var(--text-muted);line-height:1.8;margin-bottom:28px;}
+.special-badge{
+  display:inline-block;
+  background:linear-gradient(135deg,var(--gold),var(--gold-light));
+  color:var(--dark);padding:6px 16px;border-radius:50px;
+  font-weight:700;font-size:.8rem;letter-spacing:1px;
+  margin-bottom:16px;
+}
+.special-price{
+  display:flex;align-items:baseline;gap:12px;margin-bottom:24px;
+}
+.special-price .price{
+  font-family:'Playfair Display',serif;
+  font-size:2.4rem;font-weight:900;color:var(--gold-light);
+}
+.special-price .old-price{
+  font-size:1.1rem;color:var(--text-muted);text-decoration:line-through;
+}
+.special-img{
+  position:relative;border-radius:24px;overflow:hidden;
+}
+.special-img img{
+  width:100%;height:420px;object-fit:cover;
+  border-radius:24px;
+  border:2px solid var(--border);
+}
+.special-img-badge{
+  position:absolute;top:20px;right:20px;
+  background:rgba(13,10,6,.8);
+  backdrop-filter:blur(10px);
+  border:1px solid var(--border);
+  border-radius:12px;padding:12px 16px;
+  text-align:center;
+}
+.special-img-badge .num{
+  font-family:'Playfair Display',serif;
+  font-size:1.8rem;font-weight:900;color:var(--gold-light);
+  display:block;
+}
+.special-img-badge .lab{font-size:.75rem;color:var(--text-muted);}
+
+/* ─── MENU ─── */
+#menu{background:var(--dark);}
+.menu-filters{
+  display:flex;flex-wrap:wrap;gap:12px;
+  justify-content:center;margin:40px 0 48px;
+}
+.filter-btn{
+  padding:9px 22px;border-radius:50px;
+  border:1.5px solid var(--border);
+  background:transparent;color:var(--text-muted);
+  font-family:'DM Sans',sans-serif;
+  font-size:.875rem;font-weight:500;
+  cursor:pointer;transition:all .3s;
+}
+.filter-btn.active,.filter-btn:hover{
+  background:var(--gold);color:var(--dark);
+  border-color:var(--gold);font-weight:600;
+}
+.menu-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+  gap:28px;
+}
+.menu-card{
+  background:var(--card-bg);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  overflow:hidden;
+  transition:all .4s ease;
+  position:relative;
+}
+.menu-card:hover{
+  transform:translateY(-8px);
+  border-color:rgba(200,147,42,.5);
+  box-shadow:0 20px 60px rgba(0,0,0,.5);
+}
+.menu-img{
+  position:relative;overflow:hidden;height:200px;
+}
+.menu-img img{
+  width:100%;height:100%;object-fit:cover;
+  transition:transform .6s ease;
+}
+.menu-card:hover .menu-img img{transform:scale(1.08);}
+.menu-img-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(13,10,6,.8),transparent 50%);
+}
+.badge-bestseller{
+  position:absolute;top:14px;left:14px;
+  background:linear-gradient(135deg,#C0392B,#E74C3C);
+  color:#fff;padding:5px 12px;border-radius:20px;
+  font-size:.72rem;font-weight:700;letter-spacing:.5px;
+}
+.badge-popular{
+  position:absolute;top:14px;left:14px;
+  background:linear-gradient(135deg,var(--gold),var(--gold-light));
+  color:var(--dark);padding:5px 12px;border-radius:20px;
+  font-size:.72rem;font-weight:700;letter-spacing:.5px;
+}
+.badge-chef{
+  position:absolute;top:14px;left:14px;
+  background:linear-gradient(135deg,#1a6b4a,#27ae60);
+  color:#fff;padding:5px 12px;border-radius:20px;
+  font-size:.72rem;font-weight:700;letter-spacing:.5px;
+}
+.menu-body{padding:20px;}
+.menu-card h3{
+  font-family:'Playfair Display',serif;
+  font-size:1.1rem;font-weight:700;
+  color:var(--text);margin-bottom:6px;
+}
+.menu-card p{
+  color:var(--text-muted);font-size:.85rem;
+  line-height:1.6;margin-bottom:16px;
+}
+.menu-card-footer{
+  display:flex;align-items:center;justify-content:space-between;
+}
+.menu-price{
+  font-family:'Playfair Display',serif;
+  font-size:1.3rem;font-weight:700;
+  color:var(--gold-light);
+}
+.add-btn{
+  background:var(--gold);color:var(--dark);
+  border:none;border-radius:50px;
+  width:36px;height:36px;
+  font-size:1.2rem;font-weight:700;
+  cursor:pointer;transition:all .3s;
+  display:flex;align-items:center;justify-content:center;
+}
+.add-btn:hover{background:var(--gold-light);transform:scale(1.1);}
+
+/* ─── CART WIDGET ─── */
+.cart-float{
+  position:fixed;bottom:100px;right:24px;
+  z-index:900;
+}
+.cart-btn{
+  background:var(--gold);color:var(--dark);
+  width:58px;height:58px;border-radius:50%;
+  border:none;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.4rem;
+  box-shadow:0 8px 30px rgba(200,147,42,.4);
+  transition:all .3s;position:relative;
+}
+.cart-btn:hover{background:var(--gold-light);transform:scale(1.05);}
+.cart-count{
+  position:absolute;top:-4px;right:-4px;
+  background:#C0392B;color:#fff;
+  width:22px;height:22px;border-radius:50%;
+  font-size:.7rem;font-weight:700;
+  display:flex;align-items:center;justify-content:center;
+}
+.cart-count:empty,.cart-count.hidden{display:none;}
+
+/* ─── CART DRAWER ─── */
+.cart-drawer{
+  position:fixed;top:0;right:-440px;bottom:0;
+  width:420px;max-width:100vw;
+  background:var(--dark2);
+  border-left:1px solid var(--border);
+  z-index:1100;
+  transition:right .4s ease;
+  display:flex;flex-direction:column;
+  overflow:hidden;
+}
+.cart-drawer.open{right:0;}
+.cart-overlay{
+  position:fixed;inset:0;
+  background:rgba(0,0,0,.6);backdrop-filter:blur(4px);
+  z-index:1099;
+  display:none;
+}
+.cart-overlay.open{display:block;}
+.cart-header{
+  padding:24px;
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.cart-header h3{
+  font-family:'Playfair Display',serif;
+  font-size:1.3rem;color:var(--text);
+}
+.cart-close{
+  background:none;border:none;color:var(--text-muted);
+  font-size:1.5rem;cursor:pointer;
+  transition:color .3s;
+}
+.cart-close:hover{color:var(--text);}
+.cart-items{flex:1;overflow-y:auto;padding:20px 24px;}
+.cart-item{
+  display:flex;gap:14px;
+  padding:16px 0;
+  border-bottom:1px solid var(--border);
+}
+.cart-item-img{
+  width:60px;height:60px;border-radius:10px;
+  object-fit:cover;flex-shrink:0;
+}
+.cart-item-info{flex:1;}
+.cart-item-name{
+  font-weight:600;font-size:.9rem;color:var(--text);
+  margin-bottom:4px;
+}
+.cart-item-price{color:var(--gold-light);font-size:.9rem;font-weight:600;}
+.qty-control{
+  display:flex;align-items:center;gap:10px;margin-top:8px;
+}
+.qty-btn{
+  background:var(--border);border:1px solid var(--border);
+  color:var(--text);width:26px;height:26px;
+  border-radius:50%;font-size:1rem;
+  cursor:pointer;transition:.2s;
+  display:flex;align-items:center;justify-content:center;
+}
+.qty-btn:hover{background:var(--gold);color:var(--dark);}
+.qty-num{font-size:.9rem;font-weight:600;min-width:16px;text-align:center;}
+.remove-btn{
+  background:none;border:none;color:var(--text-muted);
+  font-size:.8rem;cursor:pointer;
+  transition:color .3s;
+}
+.remove-btn:hover{color:#E74C3C;}
+.cart-empty{
+  text-align:center;padding:60px 20px;
+  color:var(--text-muted);
+}
+.cart-empty .big-emoji{font-size:3rem;display:block;margin-bottom:16px;}
+.cart-footer{
+  padding:24px;
+  border-top:1px solid var(--border);
+}
+.cart-total{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-bottom:20px;
+}
+.cart-total span{color:var(--text-muted);font-size:.9rem;}
+.cart-total .total-price{
+  font-family:'Playfair Display',serif;
+  font-size:1.5rem;font-weight:900;color:var(--gold-light);
+}
+.checkout-btn{
+  width:100%;background:var(--gold);color:var(--dark);
+  border:none;border-radius:50px;padding:16px;
+  font-family:'DM Sans',sans-serif;font-size:1rem;font-weight:700;
+  cursor:pointer;transition:all .3s;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+}
+.checkout-btn:hover{background:var(--gold-light);}
+.whatsapp-order{
+  width:100%;background:transparent;
+  border:1.5px solid #25D366;color:#25D366;
+  border-radius:50px;padding:12px;
+  font-family:'DM Sans',sans-serif;font-size:.9rem;font-weight:600;
+  cursor:pointer;transition:all .3s;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  margin-top:12px;
+}
+.whatsapp-order:hover{background:#25D366;color:#fff;}
+
+/* ─── CHECKOUT MODAL ─── */
+.modal-overlay{
+  position:fixed;inset:0;
+  background:rgba(0,0,0,.7);backdrop-filter:blur(8px);
+  z-index:1200;display:none;
+  align-items:center;justify-content:center;padding:20px;
+}
+.modal-overlay.open{display:flex;}
+.modal-box{
+  background:var(--dark2);
+  border:1px solid var(--border);
+  border-radius:24px;
+  width:100%;max-width:540px;
+  max-height:90vh;overflow-y:auto;
+  padding:36px;
+  position:relative;
+}
+.modal-box h3{
+  font-family:'Playfair Display',serif;
+  font-size:1.6rem;color:var(--text);
+  margin-bottom:28px;
+}
+.form-group{margin-bottom:20px;}
+.form-group label{
+  display:block;font-size:.85rem;font-weight:600;
+  color:var(--text-muted);margin-bottom:8px;
+  letter-spacing:.3px;
+}
+.form-group input,
+.form-group select,
+.form-group textarea{
+  width:100%;background:rgba(255,255,255,.05);
+  border:1px solid var(--border);border-radius:10px;
+  color:var(--text);padding:13px 16px;
+  font-family:'DM Sans',sans-serif;font-size:.95rem;
+  transition:border-color .3s;
+  outline:none;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus{border-color:var(--gold);}
+.form-group select option{background:var(--dark2);}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.payment-methods{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:12px;
+  margin-top:8px;
+}
+.payment-method{
+  border:1.5px solid var(--border);border-radius:12px;
+  padding:14px 12px;text-align:center;cursor:pointer;
+  transition:all .3s;
+}
+.payment-method:hover,.payment-method.selected{
+  border-color:var(--gold);
+  background:rgba(200,147,42,.08);
+}
+.payment-method .pm-icon{font-size:1.5rem;display:block;margin-bottom:6px;}
+.payment-method span{font-size:.78rem;color:var(--text-muted);}
+.payment-method.selected span{color:var(--gold);}
+.modal-close{
+  position:absolute;top:20px;right:20px;
+  background:none;border:none;color:var(--text-muted);
+  font-size:1.5rem;cursor:pointer;
+}
+.order-summary-mini{
+  background:rgba(200,147,42,.06);
+  border:1px solid var(--border);
+  border-radius:12px;padding:16px;
+  margin-bottom:24px;
+}
+.order-summary-mini h4{
+  color:var(--gold-light);font-size:.9rem;
+  font-weight:600;margin-bottom:12px;
+}
+.order-sum-row{
+  display:flex;justify-content:space-between;
+  font-size:.875rem;color:var(--text-muted);
+  margin-bottom:8px;
+}
+.order-sum-row.total{
+  border-top:1px solid var(--border);
+  padding-top:10px;margin-top:4px;
+  color:var(--text);font-weight:600;
+}
+
+/* ─── ORDER TRACKING ─── */
+.tracking-steps{
+  display:flex;flex-direction:column;gap:0;
+  margin:24px 0;
+}
+.tracking-step{
+  display:flex;gap:16px;padding-bottom:24px;
+  position:relative;
+}
+.tracking-step:not(:last-child)::before{
+  content:'';position:absolute;
+  left:15px;top:32px;bottom:0;
+  width:2px;background:var(--border);
+}
+.tracking-step.done::before{background:var(--gold);}
+.step-dot{
+  width:32px;height:32px;border-radius:50%;
+  background:var(--dark3);border:2px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-size:.85rem;flex-shrink:0;
+}
+.tracking-step.done .step-dot{
+  background:var(--gold);border-color:var(--gold);
+  color:var(--dark);
+}
+.tracking-step.active .step-dot{
+  background:transparent;border-color:var(--gold);
+  color:var(--gold);animation:pulse 1.5s infinite;
+}
+.step-info h4{font-size:.95rem;color:var(--text);margin-bottom:4px;}
+.step-info p{font-size:.82rem;color:var(--text-muted);}
+
+/* ─── REVIEWS ─── */
+#reviews{background:var(--dark2);}
+.reviews-header{
+  display:flex;flex-wrap:wrap;gap:40px;
+  align-items:flex-start;margin-bottom:56px;
+}
+.reviews-score{
+  flex-shrink:0;
+  background:var(--card-bg);border:1px solid var(--border);
+  border-radius:var(--radius);padding:32px 36px;
+  text-align:center;
+}
+.big-score{
+  font-family:'Playfair Display',serif;
+  font-size:4.5rem;font-weight:900;
+  color:var(--gold-light);line-height:1;
+  display:block;margin-bottom:8px;
+}
+.big-stars{font-size:1.4rem;color:var(--gold);margin-bottom:8px;display:block;}
+.score-label{color:var(--text-muted);font-size:.85rem;}
+.reviews-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+  gap:24px;
+}
+.review-card{
+  background:var(--card-bg);border:1px solid var(--border);
+  border-radius:var(--radius);padding:28px;
+  transition:all .4s;
+}
+.review-card:hover{border-color:rgba(200,147,42,.4);transform:translateY(-4px);}
+.review-top{
+  display:flex;align-items:center;gap:14px;margin-bottom:16px;
+}
+.reviewer-avatar{
+  width:46px;height:46px;border-radius:50%;
+  background:linear-gradient(135deg,var(--gold),var(--gold-light));
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Playfair Display',serif;
+  font-weight:700;color:var(--dark);font-size:1.1rem;
+  flex-shrink:0;
+}
+.reviewer-name{font-weight:600;color:var(--text);font-size:.95rem;}
+.review-stars{color:var(--gold);font-size:.85rem;margin-top:2px;}
+.review-text{
+  color:var(--text-muted);font-size:.9rem;line-height:1.7;
+  font-style:italic;
+}
+.review-date{
+  color:var(--text-muted);font-size:.78rem;
+  margin-top:12px;
+}
+.google-badge{
+  display:flex;align-items:center;gap:6px;
+  color:var(--text-muted);font-size:.78rem;margin-top:10px;
+}
+
+/* ─── GALLERY ─── */
+#gallery{background:var(--dark3);}
+.gallery-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(240px,1fr));
+  grid-auto-rows:200px;
+  gap:16px;margin-top:48px;
+}
+.gallery-item{
+  border-radius:var(--radius-sm);overflow:hidden;
+  position:relative;cursor:pointer;
+}
+.gallery-item:nth-child(3n+2){grid-row:span 2;}
+.gallery-item img{
+  width:100%;height:100%;object-fit:cover;
+  transition:transform .6s ease;
+}
+.gallery-item:hover img{transform:scale(1.08);}
+.gallery-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(13,10,6,.7),transparent);
+  opacity:0;transition:.3s;
+  display:flex;align-items:flex-end;padding:16px;
+}
+.gallery-item:hover .gallery-overlay{opacity:1;}
+.gallery-overlay span{
+  color:var(--gold-light);font-size:.85rem;font-weight:600;
+}
+
+/* ─── RESERVATION ─── */
+#reservation{background:var(--dark2);}
+.reservation-inner{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:60px;align-items:start;
+}
+.reservation-form{
+  background:var(--card-bg);
+  border:1px solid var(--border);
+  border-radius:24px;padding:40px;
+}
+.reservation-form h3{
+  font-family:'Playfair Display',serif;
+  font-size:1.5rem;color:var(--text);margin-bottom:28px;
+}
+.res-info{padding-top:20px;}
+.res-info h2{margin-bottom:20px;}
+.info-item{
+  display:flex;gap:14px;
+  padding:18px 0;border-bottom:1px solid var(--border);
+}
+.info-item:last-child{border:none;}
+.info-icon{
+  width:42px;height:42px;border-radius:10px;
+  background:rgba(200,147,42,.1);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.1rem;flex-shrink:0;
+}
+.info-item h4{color:var(--text);font-size:.95rem;font-weight:600;margin-bottom:4px;}
+.info-item p,.info-item a{color:var(--text-muted);font-size:.9rem;text-decoration:none;}
+.info-item a:hover{color:var(--gold);}
+
+/* ─── MAP ─── */
+#location{background:var(--dark);}
+.map-wrap{
+  border-radius:20px;overflow:hidden;
+  border:1px solid var(--border);margin-top:48px;
+  height:380px;
+}
+.map-wrap iframe{width:100%;height:100%;border:none;}
+
+/* ─── FAQ ─── */
+#faq{background:var(--dark2);}
+.faq-list{max-width:760px;margin:48px auto 0;}
+.faq-item{
+  border-bottom:1px solid var(--border);
+  padding:22px 0;
+}
+.faq-q{
+  display:flex;justify-content:space-between;align-items:center;
+  cursor:pointer;
+  color:var(--text);font-weight:600;font-size:1rem;
+  transition:color .3s;
+}
+.faq-q:hover{color:var(--gold-light);}
+.faq-toggle{
+  width:28px;height:28px;border-radius:50%;
+  background:rgba(200,147,42,.1);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.1rem;color:var(--gold);flex-shrink:0;
+  transition:.3s;
+}
+.faq-item.open .faq-toggle{transform:rotate(45deg);background:var(--gold);color:var(--dark);}
+.faq-a{
+  color:var(--text-muted);font-size:.92rem;line-height:1.8;
+  max-height:0;overflow:hidden;transition:max-height .4s ease,padding .4s;
+}
+.faq-item.open .faq-a{max-height:300px;padding-top:14px;}
+
+/* ─── CONTACT ─── */
+#contact{background:var(--dark3);}
+.contact-inner{
+  display:grid;grid-template-columns:1fr 1.2fr;
+  gap:60px;align-items:start;
+}
+.contact-form{
+  background:var(--card-bg);
+  border:1px solid var(--border);
+  border-radius:24px;padding:40px;
+}
+.contact-form h3{
+  font-family:'Playfair Display',serif;
+  font-size:1.5rem;color:var(--text);margin-bottom:24px;
+}
+.success-msg{
+  display:none;
+  background:rgba(46,125,50,.15);
+  border:1px solid rgba(46,125,50,.4);
+  border-radius:12px;padding:16px;
+  color:#66BB6A;font-size:.9rem;margin-top:16px;
+}
+.success-msg.show{display:block;}
+
+/* ─── ADMIN PANEL ─── */
+#admin-panel{
+  position:fixed;inset:0;background:var(--dark);
+  z-index:2000;display:none;
+  flex-direction:row;overflow:hidden;
+}
+#admin-panel.open{display:flex;}
+body.admin-light #admin-panel{background:#F5F0E8;}
+body.admin-light #admin-panel .admin-main{background:#FAF6EE;}
+body.admin-light #admin-panel .admin-sidebar{background:#1A1208;}
+body.admin-light .admin-topbar{background:#FAF6EE;border-color:rgba(200,147,42,.15);}
+body.admin-light .stat-card{background:#fff;border-color:rgba(200,147,42,.2);}
+body.admin-light .stat-label{color:#666;}
+body.admin-light .stat-num{color:var(--gold);}
+body.admin-light .admin-table{background:#fff;border-color:rgba(200,147,42,.2);}
+body.admin-light .admin-table th{color:var(--gold);background:rgba(200,147,42,.06);}
+body.admin-light .admin-table td{color:#333;border-color:rgba(200,147,42,.1);}
+body.admin-light .form-group input,
+body.admin-light .form-group select,
+body.admin-light .form-group textarea{background:#fff;color:#333;border-color:rgba(200,147,42,.3);}
+
+.admin-sidebar{
+  width:240px;flex-shrink:0;
+  background:var(--dark2);
+  border-right:1px solid var(--border);
+  display:flex;flex-direction:column;
+  overflow-y:auto;
+  transition:width .3s ease;
+}
+.admin-sidebar.collapsed{width:60px;}
+.admin-sidebar.collapsed .sidebar-item span:last-child,
+.admin-sidebar.collapsed .sidebar-badge,
+.admin-sidebar.collapsed .sidebar-footer div,
+.admin-sidebar.collapsed .sidebar-logo div{display:none;}
+.admin-sidebar.collapsed .sidebar-logo{justify-content:center;}
+.admin-sidebar.collapsed .sidebar-item{justify-content:center;padding:14px 0;}
+.sidebar-logo{
+  display:flex;align-items:center;gap:10px;
+  padding:20px 16px;border-bottom:1px solid var(--border);
+  font-size:1.5rem;
+}
+.sidebar-nav{flex:1;padding:12px 8px;}
+.sidebar-item{
+  display:flex;align-items:center;gap:10px;
+  width:100%;background:none;border:none;
+  color:var(--text-muted);padding:12px 12px;border-radius:10px;
+  font-family:'DM Sans',sans-serif;font-size:.875rem;font-weight:500;
+  cursor:pointer;transition:.2s;text-align:left;margin-bottom:4px;
+  position:relative;
+}
+.sidebar-item:hover{background:rgba(255,255,255,.05);color:var(--text);}
+.sidebar-item.active{background:rgba(200,147,42,.15);color:var(--gold-light);}
+.sidebar-item span:first-child{font-size:1.1rem;flex-shrink:0;}
+.sidebar-badge{
+  margin-left:auto;background:var(--red);color:#fff;
+  width:20px;height:20px;border-radius:50%;
+  font-size:.7rem;display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+}
+.sidebar-footer{padding:16px;border-top:1px solid var(--border);}
+.admin-main{
+  flex:1;display:flex;flex-direction:column;overflow:hidden;
+  background:var(--dark);
+}
+.admin-topbar{
+  background:var(--dark2);border-bottom:1px solid var(--border);
+  padding:14px 24px;
+  display:flex;align-items:center;justify-content:space-between;
+  flex-shrink:0;
+}
+.sidebar-toggle{
+  background:none;border:none;color:var(--text-muted);
+  font-size:1.2rem;cursor:pointer;padding:4px 8px;
+  border-radius:6px;transition:.2s;
+}
+.sidebar-toggle:hover{background:rgba(255,255,255,.1);color:var(--text);}
+.theme-toggle{
+  background:none;border:1px solid var(--border);
+  border-radius:50%;width:34px;height:34px;
+  font-size:1rem;cursor:pointer;transition:.2s;
+}
+.theme-toggle:hover{background:rgba(200,147,42,.15);}
+.admin-body{flex:1;overflow-y:auto;padding:24px;}
+.admin-section{display:none;}
+.admin-section.active{display:block;}
+.stats-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:16px;margin-bottom:24px;
+}
+.stat-card{
+  background:var(--card-bg);border:1px solid var(--border);
+  border-radius:var(--radius);padding:22px;text-align:center;
+  transition:.3s;
+}
+.stat-card:hover{border-color:rgba(200,147,42,.4);}
+.stat-num{
+  font-family:'Playfair Display',serif;
+  font-size:2rem;font-weight:900;color:var(--gold-light);
+  display:block;
+}
+.stat-label{color:var(--text-muted);font-size:.8rem;margin-top:4px;}
+.admin-table{
+  width:100%;border-collapse:collapse;
+  background:var(--card-bg);border-radius:12px;overflow:hidden;
+  border:1px solid var(--border);
+}
+.admin-table th{
+  padding:13px 16px;text-align:left;
+  color:var(--gold-light);font-size:.78rem;letter-spacing:.5px;text-transform:uppercase;
+  background:rgba(200,147,42,.08);border-bottom:1px solid var(--border);
+  white-space:nowrap;
+}
+.admin-table td{
+  padding:13px 16px;font-size:.86rem;color:var(--text);
+  border-bottom:1px solid var(--border);
+}
+.admin-table tr:last-child td{border:none;}
+.admin-table tbody tr:hover td{background:rgba(200,147,42,.04);}
+.status-badge{
+  padding:4px 12px;border-radius:20px;font-size:.74rem;font-weight:700;
+  white-space:nowrap;
+}
+.status-new{background:rgba(200,147,42,.15);color:var(--gold-light);}
+.status-prep{background:rgba(52,152,219,.15);color:#7EC8E3;}
+.status-ready{background:rgba(46,125,50,.15);color:#66BB6A;}
+.status-done{background:rgba(100,100,100,.15);color:var(--text-muted);}
+
+/* image upload zone */
+.img-upload-zone{
+  border:2px dashed var(--border);border-radius:12px;
+  padding:20px;text-align:center;cursor:pointer;
+  transition:.3s;background:rgba(200,147,42,.03);
+  min-height:80px;display:flex;align-items:center;justify-content:center;
+}
+.img-upload-zone:hover,.img-upload-zone.drag-over{
+  border-color:var(--gold);background:rgba(200,147,42,.08);
+}
+/* menu mgmt grid */
+.menu-mgmt-grid{
+  display:grid;grid-template-columns:340px 1fr;gap:24px;
+}
+/* menu admin item card */
+.admin-menu-card{
+  background:var(--card-bg);border:1px solid var(--border);
+  border-radius:14px;padding:16px;
+  display:flex;gap:14px;align-items:flex-start;
+  transition:.3s;
+}
+.admin-menu-card:hover{border-color:rgba(200,147,42,.35);}
+.admin-menu-card.unavailable{opacity:.55;}
+.admin-menu-card img{
+  width:70px;height:70px;object-fit:cover;
+  border-radius:10px;flex-shrink:0;
+  border:1px solid var(--border);
+}
+.admin-menu-card-info{flex:1;min-width:0;}
+.admin-menu-card-info h4{
+  color:var(--text);font-size:.92rem;font-weight:700;
+  margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.admin-menu-card-info .meta{color:var(--text-muted);font-size:.8rem;}
+.admin-menu-card-actions{display:flex;gap:6px;flex-shrink:0;flex-wrap:wrap;justify-content:flex-end;}
+.icon-btn{
+  width:32px;height:32px;border-radius:8px;border:1px solid var(--border);
+  background:transparent;cursor:pointer;font-size:.9rem;
+  display:flex;align-items:center;justify-content:center;
+  transition:.2s;color:var(--text-muted);
+}
+.icon-btn:hover{background:rgba(255,255,255,.1);color:var(--text);}
+.icon-btn.edit:hover{background:rgba(200,147,42,.15);border-color:var(--gold);color:var(--gold-light);}
+.icon-btn.delete:hover{background:rgba(192,57,43,.15);border-color:#E74C3C;color:#E74C3C;}
+.icon-btn.dup:hover{background:rgba(52,152,219,.15);border-color:#3498DB;color:#7EC8E3;}
+
+/* toggle switch */
+.avail-toggle{
+  position:relative;display:inline-block;
+  width:38px;height:20px;flex-shrink:0;
+}
+.avail-toggle input{opacity:0;width:0;height:0;}
+.avail-slider{
+  position:absolute;cursor:pointer;inset:0;
+  background:rgba(100,100,100,.4);border-radius:20px;
+  transition:.3s;
+}
+.avail-slider:before{
+  content:'';position:absolute;
+  height:14px;width:14px;left:3px;bottom:3px;
+  background:#fff;border-radius:50%;transition:.3s;
+}
+input:checked+.avail-slider{background:var(--green);}
+input:checked+.avail-slider:before{transform:translateX(18px);}
+
+/* analytics bar */
+.analytics-bar{
+  display:flex;align-items:center;gap:12px;margin-bottom:14px;
+}
+.analytics-bar .bar-label{font-size:.85rem;color:var(--text);min-width:180px;max-width:180px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.analytics-bar .bar-track{flex:1;height:8px;background:rgba(255,255,255,.08);border-radius:4px;overflow:hidden;}
+.analytics-bar .bar-fill{height:100%;background:linear-gradient(to right,var(--gold),var(--gold-light));border-radius:4px;transition:width .6s ease;}
+.analytics-bar .bar-val{font-size:.82rem;color:var(--gold-light);min-width:50px;text-align:right;}
+
+/* check column */
+.admin-menu-card .check-col{
+  display:flex;align-items:center;padding-top:4px;
+}
+.admin-menu-card input[type=checkbox]{
+  width:16px;height:16px;accent-color:var(--gold);cursor:pointer;
+}
+
+/* pagination */
+.page-btn{
+  padding:7px 14px;border-radius:8px;border:1px solid var(--border);
+  background:transparent;color:var(--text-muted);font-size:.82rem;cursor:pointer;transition:.2s;
+}
+.page-btn.active,.page-btn:hover{background:var(--gold);color:var(--dark);border-color:var(--gold);}
+
+@media(max-width:900px){
+  .admin-sidebar{width:60px;}
+  .admin-sidebar .sidebar-item span:last-child,
+  .admin-sidebar .sidebar-badge,
+  .admin-sidebar .sidebar-footer div,
+  .admin-sidebar .sidebar-logo div{display:none;}
+  .admin-sidebar .sidebar-logo{justify-content:center;}
+  .admin-sidebar .sidebar-item{justify-content:center;padding:14px 0;}
+  .menu-mgmt-grid{grid-template-columns:1fr;}
+}
+@media(max-width:640px){
+  .admin-body{padding:14px;}
+  .stats-grid{grid-template-columns:1fr 1fr;}
+  .admin-topbar{padding:12px 14px;}
+}
+
+/* ─── FOOTER ─── */
+footer{
+  background:var(--dark2);
+  border-top:1px solid var(--border);
+  padding:70px 5% 30px;
+}
+.footer-grid{
+  display:grid;
+  grid-template-columns:1.5fr repeat(3,1fr);
+  gap:48px;margin-bottom:56px;
+}
+.footer-brand .logo{
+  font-family:'Playfair Display',serif;
+  font-size:1.6rem;font-weight:900;color:var(--gold-light);
+  display:block;margin-bottom:16px;
+}
+.footer-brand p{
+  color:var(--text-muted);font-size:.9rem;line-height:1.8;
+  max-width:280px;margin-bottom:24px;
+}
+.social-links{display:flex;gap:12px;}
+.social-link{
+  width:38px;height:38px;border-radius:50%;
+  background:rgba(255,255,255,.05);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--text-muted);font-size:.9rem;text-decoration:none;
+  transition:all .3s;
+}
+.social-link:hover{background:var(--gold);color:var(--dark);border-color:var(--gold);}
+.footer-col h4{
+  color:var(--text);font-size:.9rem;font-weight:700;
+  letter-spacing:.5px;margin-bottom:20px;
+  text-transform:uppercase;
+}
+.footer-col ul{list-style:none;}
+.footer-col ul li{margin-bottom:12px;}
+.footer-col ul a{
+  color:var(--text-muted);font-size:.875rem;text-decoration:none;transition:color .3s;
+}
+.footer-col ul a:hover{color:var(--gold-light);}
+.footer-bottom{
+  border-top:1px solid var(--border);padding-top:24px;
+  display:flex;flex-wrap:wrap;gap:16px;
+  align-items:center;justify-content:space-between;
+  color:var(--text-muted);font-size:.825rem;
+}
+
+/* ─── WHATSAPP FLOAT ─── */
+.wa-float{
+  position:fixed;bottom:24px;right:24px;z-index:900;
+  width:58px;height:58px;border-radius:50%;
+  background:#25D366;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.7rem;
+  box-shadow:0 8px 30px rgba(37,211,102,.35);
+  text-decoration:none;
+  transition:all .3s;
+  animation:walert 3s 3s ease;
+}
+.wa-float:hover{transform:scale(1.1);background:#20BD5A;}
+
+/* ─── TOAST ─── */
+.toast{
+  position:fixed;bottom:100px;left:50%;transform:translateX(-50%) translateY(80px);
+  background:var(--dark3);border:1px solid var(--gold);
+  color:var(--text);border-radius:50px;
+  padding:12px 24px;font-size:.875rem;font-weight:500;
+  z-index:2000;transition:transform .4s ease;
+  white-space:nowrap;pointer-events:none;
+}
+.toast.show{transform:translateX(-50%) translateY(0);}
+
+/* ─── ANIMATIONS ─── */
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(30px);}
+  to{opacity:1;transform:translateY(0);}
+}
+@keyframes bounce{
+  0%,100%{transform:translateX(-50%) translateY(0);}
+  50%{transform:translateX(-50%) translateY(8px);}
+}
+@keyframes pulse{
+  0%,100%{box-shadow:0 0 0 0 rgba(200,147,42,.4);}
+  50%{box-shadow:0 0 0 10px rgba(200,147,42,0);}
+}
+@keyframes walert{
+  0%{box-shadow:0 8px 30px rgba(37,211,102,.35);}
+  50%{box-shadow:0 8px 50px rgba(37,211,102,.7);}
+  100%{box-shadow:0 8px 30px rgba(37,211,102,.35);}
+}
+.reveal{
+  opacity:0;transform:translateY(40px);
+  transition:opacity .7s ease,transform .7s ease;
+}
+.reveal.visible{opacity:1;transform:none;}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:900px){
+  .special-inner,.reservation-inner,.contact-inner,.footer-grid{
+    grid-template-columns:1fr;
+  }
+  .footer-grid{grid-template-columns:1fr 1fr;}
+  .special-img{display:none;}
+}
+@media(max-width:640px){
+  nav{padding:14px 4%;}
+  .nav-links,.nav-cta{display:none;}
+  .nav-burger{display:flex;}
+  section{padding:64px 4%;}
+  .hero-headline{font-size:2.2rem;}
+  .footer-grid{grid-template-columns:1fr;}
+  .form-row{grid-template-columns:1fr;}
+  .payment-methods{grid-template-columns:1fr 1fr;}
+  .menu-grid{grid-template-columns:1fr;}
+  .gallery-grid{grid-template-columns:1fr 1fr;grid-auto-rows:160px;}
+  .gallery-item:nth-child(3n+2){grid-row:span 1;}
+  .reviews-header{flex-direction:column;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <div class="nav-logo">NUAMAH'S <span>KITCHEN</span></div>
+  <ul class="nav-links">
+    <li><a href="#features">About</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#reservation">Reserve</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#menu" class="nav-cta">Order Now</a>
+  <div class="nav-burger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" onclick="toggleMenu()">✕</button>
+  <a href="#features" onclick="toggleMenu()">About</a>
+  <a href="#menu" onclick="toggleMenu()">Menu</a>
+  <a href="#reviews" onclick="toggleMenu()">Reviews</a>
+  <a href="#reservation" onclick="toggleMenu()">Reserve</a>
+  <a href="#contact" onclick="toggleMenu()">Contact</a>
+  <a href="#menu" onclick="toggleMenu()" style="color:var(--gold);font-weight:700;">Order Now →</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="stars-small">★★★★★</span>
+      <span>4.7 Stars · 32+ Reviews · Kumasi's Favourite</span>
+    </div>
+    <h1 class="hero-headline">
+      Delicious Food.<br><em>Warm Service.</em><br>Unforgettable Taste.
+    </h1>
+    <p class="hero-sub">Experience Kumasi's favourite kitchen for affordable and delicious meals. Fresh ingredients, bold flavours, and a warm welcome — every single day.</p>
+    <div class="hero-buttons">
+      <a href="#menu" class="btn-primary">🍽 Order Now</a>
+      <a href="#menu" class="btn-outline">View Menu</a>
+      <a href="tel:0244230504" class="btn-call">📞 024 423 0504</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="hero-scroll-line"></div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-item"><span class="trust-icon">⭐</span><strong>4.7</strong>&nbsp;Rating</div>
+  <div class="trust-item"><span class="trust-icon">💬</span><strong>32+</strong>&nbsp;Reviews</div>
+  <div class="trust-item"><span class="trust-icon">🕙</span>Open Daily, Closes&nbsp;<strong>10:30 PM</strong></div>
+  <div class="trust-item"><span class="trust-icon">💰</span>Affordable&nbsp;<strong>GH₵1–50</strong></div>
+  <div class="trust-item"><span class="trust-icon">📍</span>New Bekwai,&nbsp;<strong>Kumasi</strong></div>
+  <div class="trust-item"><span class="trust-icon">🛵</span>Dine-in · Delivery · Takeout</div>
+</div>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="text-center reveal">
+    <div class="section-label">Why Choose Us</div>
+    <h2 class="section-title">Loved by <em>thousands</em><br>across Kumasi</h2>
+    <p class="section-desc">We pour love into every dish we serve. Here's why customers keep coming back.</p>
+  </div>
+  <div class="features-grid" style="margin-top:56px;">
+    <div class="feature-card reveal">
+      <div class="feature-icon">🍛</div>
+      <h3>Delicious & Affordable</h3>
+      <p>Restaurant-quality meals at prices that make sense. Every dish from GH₵5 to GH₵50 — no compromise on taste.</p>
+    </div>
+    <div class="feature-card reveal">
+      <div class="feature-icon">✨</div>
+      <h3>Clean & Comfortable</h3>
+      <p>A spotless, welcoming dining environment where families, friends and colleagues love to gather.</p>
+    </div>
+    <div class="feature-card reveal">
+      <div class="feature-icon">🛵</div>
+      <h3>Fast Delivery</h3>
+      <p>Hot food delivered to your door anywhere in Kumasi. Order online or via WhatsApp in seconds.</p>
+    </div>
+    <div class="feature-card reveal">
+      <div class="feature-icon">😊</div>
+      <h3>Friendly Service</h3>
+      <p>Our team treats every customer like family. Come in as a guest, leave as a loyal friend.</p>
+    </div>
+    <div class="feature-card reveal">
+      <div class="feature-icon">🌿</div>
+      <h3>Fresh Ingredients Daily</h3>
+      <p>We source fresh produce and proteins every single morning so your meal is always at its best.</p>
+    </div>
+    <div class="feature-card reveal">
+      <div class="feature-icon">📦</div>
+      <h3>Multiple Order Options</h3>
+      <p>Dine-in, delivery, kerbside pickup or takeout — you choose the experience that suits you.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TODAY'S SPECIAL -->
+<section id="special">
+  <div class="special-inner">
+    <div class="special-content reveal">
+      <div class="section-label">Chef's Pick</div>
+      <span class="special-badge">🔥 TODAY'S SPECIAL</span>
+      <h2 class="section-title">Banku & <em>Grilled Tilapia</em></h2>
+      <p>A true Ghanaian classic. Smooth, fermented banku served with a whole, perfectly-spiced grilled tilapia, garden-fresh pepper sauce, and a side of garden salad. This dish tells the story of Ghana in every bite.</p>
+      <div class="special-price">
+        <span class="price">GH₵35</span>
+        <span class="old-price">GH₵45</span>
+      </div>
+      <a href="#menu" class="btn-primary">Order This Dish</a>
+    </div>
+    <div class="special-img reveal">
+      <img src="https://images.unsplash.com/photo-1580822184713-fc5400e7fe10?w=700&q=80" alt="Grilled Tilapia with Banku">
+      <div class="special-img-badge">
+        <span class="num">🔥</span>
+        <span class="lab">Today Only</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="text-center reveal">
+    <div class="section-label">Our Menu</div>
+    <h2 class="section-title">Order Your <em>Favourite</em> Meal</h2>
+    <p class="section-desc">From traditional Ghanaian classics to crowd-pleasing favourites — fresh, flavourful and affordable.</p>
+  </div>
+  <div class="menu-filters">
+    <button class="filter-btn active" data-cat="all">All Items</button>
+    <button class="filter-btn" data-cat="rice">Rice Dishes</button>
+    <button class="filter-btn" data-cat="traditional">Traditional</button>
+    <button class="filter-btn" data-cat="special">Specials</button>
+    <button class="filter-btn" data-cat="drinks">Drinks</button>
+  </div>
+  <div class="menu-grid" id="menuGrid">
+    <!-- Cards are injected by JS -->
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="reviews-header">
+    <div class="reviews-score reveal">
+      <span class="big-score">4.7</span>
+      <span class="big-stars">★★★★★</span>
+      <p class="score-label">Based on 32+ reviews</p>
+      <div style="margin-top:12px;display:flex;align-items:center;gap:6px;color:var(--text-muted);font-size:.8rem;">
+        <span style="font-size:1rem;">🌐</span> Google Verified
+      </div>
+    </div>
+    <div>
+      <div class="section-label">Customer Reviews</div>
+      <h2 class="section-title">What Our <em>Customers</em> Say</h2>
+      <p class="section-desc">Real words from real people who love what we do. Join thousands of happy diners.</p>
+    </div>
+  </div>
+  <div class="reviews-grid" id="reviewsGrid"></div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="text-center reveal">
+    <div class="section-label">Food Gallery</div>
+    <h2 class="section-title">Feast Your <em>Eyes</em></h2>
+    <p class="section-desc">A glimpse into the flavours and atmosphere of Nuamah's Kitchen.</p>
+  </div>
+  <div class="gallery-grid">
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1567364816519-cbc9c4ffe1eb?w=600&q=80" alt="Jollof Rice">
+      <div class="gallery-overlay"><span>Jollof Rice</span></div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1594179047519-f347310d3322?w=600&q=80" alt="Grilled Chicken">
+      <div class="gallery-overlay"><span>Grilled Chicken</span></div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1604329760661-e71dc83f8f26?w=600&q=80" alt="Fresh Drinks">
+      <div class="gallery-overlay"><span>Fresh Drinks</span></div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1512058564366-18510be2db19?w=600&q=80" alt="Fried Rice">
+      <div class="gallery-overlay"><span>Fried Rice</span></div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600&q=80" alt="Food Spread">
+      <div class="gallery-overlay"><span>Daily Special</span></div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1565299715199-866c917206bb?w=600&q=80" alt="Shawarma">
+      <div class="gallery-overlay"><span>Shawarma</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- RESERVATION -->
+<section id="reservation">
+  <div class="reservation-inner">
+    <div class="res-info reveal">
+      <div class="section-label">Visit Us</div>
+      <h2 class="section-title">Book a <em>Table</em></h2>
+      <p style="color:var(--text-muted);line-height:1.8;margin-bottom:32px;">Reserve your spot and enjoy a warm, comfortable dine-in experience at Nuamah's Kitchen. Walk-ins welcome too!</p>
+      <div class="info-item">
+        <div class="info-icon">📍</div>
+        <div>
+          <h4>Location</h4>
+          <p>New Bekwai, Kumasi, Ghana</p>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon">📞</div>
+        <div>
+          <h4>Phone</h4>
+          <a href="tel:0244230504">024 423 0504</a>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon">🕙</div>
+        <div>
+          <h4>Opening Hours</h4>
+          <p>Monday – Sunday: Open Daily<br>Closes at <strong style="color:var(--gold)">10:30 PM</strong></p>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon">🚗</div>
+        <div>
+          <h4>Services</h4>
+          <p>Dine-in · Delivery · Kerbside Pickup · Takeout</p>
+        </div>
+      </div>
+    </div>
+    <div class="reservation-form reveal">
+      <h3>Reserve a Table</h3>
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" id="resName" placeholder="Your full name">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" id="resPhone" placeholder="024 xxx xxxx">
+        </div>
+        <div class="form-group">
+          <label>Number of Guests</label>
+          <select id="resGuests">
+            <option>1 Person</option>
+            <option>2 People</option>
+            <option selected>3–4 People</option>
+            <option>5–6 People</option>
+            <option>7+ People</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Date</label>
+          <input type="date" id="resDate">
+        </div>
+        <div class="form-group">
+          <label>Time</label>
+          <input type="time" id="resTime" value="12:00">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Special Requests (Optional)</label>
+        <textarea id="resNote" rows="3" placeholder="Any dietary needs, seating preference, occasion..."></textarea>
+      </div>
+      <button class="btn-primary" style="width:100%;justify-content:center;" onclick="submitReservation()">
+        🗓 Confirm Reservation
+      </button>
+      <div class="success-msg" id="resSuccess">✅ Reservation received! We'll call you shortly to confirm.</div>
+    </div>
+  </div>
+</section>
+
+<!-- MAP -->
+<section id="location" style="padding-top:0;padding-bottom:90px;">
+  <div class="text-center reveal">
+    <div class="section-label">Find Us</div>
+    <h2 class="section-title">We're in <em>New Bekwai</em>, Kumasi</h2>
+  </div>
+  <div class="map-wrap reveal">
+    <iframe 
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3962.706!2d-1.6263!3d6.6885!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sNew+Bekwai+Road%2C+Kumasi%2C+Ghana!5e0!3m2!1sen!2sgh!4v1"
+      allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+      title="Nuamah's Kitchen Location Map">
+    </iframe>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="text-center reveal">
+    <div class="section-label">FAQ</div>
+    <h2 class="section-title">Frequently Asked <em>Questions</em></h2>
+  </div>
+  <div class="faq-list" id="faqList"></div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="reveal">
+      <div class="section-label">Get in Touch</div>
+      <h2 class="section-title">We'd Love to <em>Hear</em> From You</h2>
+      <p style="color:var(--text-muted);line-height:1.8;margin-bottom:32px;">Have questions, feedback or a special order? Reach out and we'll respond fast.</p>
+      <div class="info-item">
+        <div class="info-icon">📱</div>
+        <div>
+          <h4>WhatsApp / Call</h4>
+          <a href="tel:0244230504">024 423 0504</a>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon">📍</div>
+        <div>
+          <h4>Visit Us</h4>
+          <p>New Bekwai Road, Kumasi, Ghana</p>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon">🕙</div>
+        <div>
+          <h4>Hours</h4>
+          <p>Open daily · Closes 10:30 PM</p>
+        </div>
+      </div>
+    </div>
+    <div class="contact-form reveal">
+      <h3>Send a Message</h3>
+      <div class="form-group">
+        <label>Name</label>
+        <input type="text" id="cName" placeholder="Your name">
+      </div>
+      <div class="form-group">
+        <label>Phone</label>
+        <input type="tel" id="cPhone" placeholder="024 xxx xxxx">
+      </div>
+      <div class="form-group">
+        <label>Message</label>
+        <textarea id="cMsg" rows="4" placeholder="Your message..."></textarea>
+      </div>
+      <button class="btn-primary" style="width:100%;justify-content:center;" onclick="submitContact()">
+        Send Message →
+      </button>
+      <div class="success-msg" id="contactSuccess">✅ Message received! We'll be in touch soon.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="logo">NUAMAH'S KITCHEN</span>
+      <p>Serving Kumasi with love, flavour and fresh ingredients every single day. Come hungry, leave happy.</p>
+      <div class="social-links">
+        <a class="social-link" href="#" title="Facebook">f</a>
+        <a class="social-link" href="#" title="Instagram">📷</a>
+        <a class="social-link" href="https://wa.me/233244230504" title="WhatsApp">💬</a>
+        <a class="social-link" href="#" title="TikTok">▶</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#features">About Us</a></li>
+        <li><a href="#menu">Our Menu</a></li>
+        <li><a href="#special">Today's Special</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#reservation">Reserve a Table</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#">Dine-In</a></li>
+        <li><a href="#">Food Delivery</a></li>
+        <li><a href="#">Takeout</a></li>
+        <li><a href="#">Kerbside Pickup</a></li>
+        <li><a href="#">Group Orders</a></li>
+        <li><a href="#">Catering</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:0244230504">📞 024 423 0504</a></li>
+        <li><a href="https://wa.me/233244230504">💬 WhatsApp Us</a></li>
+        <li><a href="#">📍 New Bekwai, Kumasi</a></li>
+        <li><a href="#">🕙 Daily · Closes 10:30 PM</a></li>
+        <li><a href="#" onclick="openAdmin()">🔒 Admin Panel</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Nuamah's Kitchen. All rights reserved.</span>
+    <span>🌟 Best Restaurant in Kumasi, Ghana</span>
+    <span>Made with ❤️ in Ghana</span>
+  </div>
+</footer>
+
+<!-- FLOATING CART BUTTON -->
+<div class="cart-float">
+  <button class="cart-btn" onclick="toggleCart()">
+    🛒
+    <span class="cart-count hidden" id="cartCount">0</span>
+  </button>
+</div>
+
+<!-- WHATSAPP FLOAT -->
+<a href="https://wa.me/233244230504?text=Hi!%20I'd%20like%20to%20order%20from%20Nuamah's%20Kitchen%20🍛" 
+   class="wa-float" target="_blank" title="Order on WhatsApp">💬</a>
+
+<!-- CART DRAWER -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-header">
+    <h3>🛒 Your Order</h3>
+    <button class="cart-close" onclick="toggleCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty">
+      <span class="big-emoji">🍽</span>
+      <p>Your cart is empty.<br>Add some delicious meals!</p>
+    </div>
+  </div>
+  <div class="cart-footer">
+    <div class="cart-total">
+      <span>Total</span>
+      <span class="total-price" id="cartTotal">GH₵0</span>
+    </div>
+    <button class="checkout-btn" onclick="openCheckout()">
+      Checkout · <span id="checkoutTotal">GH₵0</span>
+    </button>
+    <button class="whatsapp-order" onclick="orderWhatsApp()">
+      💬 Order via WhatsApp
+    </button>
+  </div>
+</div>
+
+<!-- CHECKOUT MODAL -->
+<div class="modal-overlay" id="checkoutModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeCheckout()">✕</button>
+    <div id="checkoutStep1">
+      <h3>Complete Your Order</h3>
+      <div class="order-summary-mini" id="orderSummaryMini"></div>
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" id="coName" placeholder="Your full name">
+      </div>
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input type="tel" id="coPhone" placeholder="024 xxx xxxx">
+      </div>
+      <div class="form-group">
+        <label>Delivery / Service Type</label>
+        <select id="coType" onchange="toggleDelivery()">
+          <option value="delivery">🛵 Delivery</option>
+          <option value="dine">🍽 Dine-In</option>
+          <option value="takeout">📦 Takeout</option>
+          <option value="kerbside">🚗 Kerbside Pickup</option>
+        </select>
+      </div>
+      <div id="deliveryAddress">
+        <div class="form-group">
+          <label>Delivery Address</label>
+          <input type="text" id="coAddress" placeholder="Full address in Kumasi">
+        </div>
+        <div class="form-group">
+          <label>Landmark / Directions</label>
+          <input type="text" id="coLandmark" placeholder="Nearest landmark or school">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Payment Method</label>
+        <div class="payment-methods">
+          <div class="payment-method selected" onclick="selectPayment(this,'momo')">
+            <span class="pm-icon">📱</span>
+            <span>Mobile Money</span>
+          </div>
+          <div class="payment-method" onclick="selectPayment(this,'cash')">
+            <span class="pm-icon">💵</span>
+            <span>Cash on Delivery</span>
+          </div>
+          <div class="payment-method" onclick="selectPayment(this,'card')">
+            <span class="pm-icon">💳</span>
+            <span>Bank Card</span>
+          </div>
+        </div>
+      </div>
+      <div id="momoDetails" class="form-group">
+        <label>MoMo Number</label>
+        <input type="tel" id="coMomo" placeholder="024 xxx xxxx">
+        <p style="font-size:.8rem;color:var(--text-muted);margin-top:6px;">We'll send a payment prompt to this number.</p>
+      </div>
+      <div class="form-group">
+        <label>Special Instructions (Optional)</label>
+        <textarea id="coNote" rows="2" placeholder="e.g. Extra pepper, no onions..."></textarea>
+      </div>
+      <button class="btn-primary" style="width:100%;justify-content:center;margin-top:8px;" onclick="placeOrder()">
+        ✅ Place Order
+      </button>
+    </div>
+    <div id="checkoutStep2" style="display:none;text-align:center;">
+      <div style="font-size:4rem;margin-bottom:16px;">🎉</div>
+      <h3 style="margin-bottom:12px;">Order Placed!</h3>
+      <p style="color:var(--text-muted);margin-bottom:28px;line-height:1.7;">
+        Thank you! Your order is being prepared.<br>
+        We'll call <strong id="confirmPhone" style="color:var(--gold-light)"></strong> to confirm.
+      </p>
+      <div class="tracking-steps" style="text-align:left;">
+        <div class="tracking-step done" id="ts1">
+          <div class="step-dot">✓</div>
+          <div class="step-info"><h4>Order Received</h4><p>Your order has been confirmed</p></div>
+        </div>
+        <div class="tracking-step active" id="ts2">
+          <div class="step-dot">⏱</div>
+          <div class="step-info"><h4>Preparing Your Meal</h4><p>Our chef is cooking your food</p></div>
+        </div>
+        <div class="tracking-step" id="ts3">
+          <div class="step-dot">🛵</div>
+          <div class="step-info"><h4>Out for Delivery</h4><p>Your food is on the way</p></div>
+        </div>
+        <div class="tracking-step" id="ts4">
+          <div class="step-dot">🏠</div>
+          <div class="step-info"><h4>Delivered</h4><p>Enjoy your meal!</p></div>
+        </div>
+      </div>
+      <button class="btn-primary" style="margin-top:24px;" onclick="closeCheckout()">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- ADMIN LOGIN MODAL                          -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="modal-overlay" id="adminLoginModal">
+  <div class="modal-box" style="max-width:400px;text-align:center;">
+    <div style="font-size:3rem;margin-bottom:12px;">🔒</div>
+    <h3 style="margin-bottom:6px;">Admin Login</h3>
+    <p style="color:var(--text-muted);font-size:.9rem;margin-bottom:28px;">Enter your credentials to access the dashboard.</p>
+    <div class="form-group" style="text-align:left;">
+      <label>Username</label>
+      <input type="text" id="adminUser" placeholder="admin" autocomplete="username">
+    </div>
+    <div class="form-group" style="text-align:left;">
+      <label>Password</label>
+      <input type="password" id="adminPass" placeholder="••••••••" autocomplete="current-password"
+        onkeydown="if(event.key==='Enter')doAdminLogin()">
+    </div>
+    <div id="loginError" style="color:#E74C3C;font-size:.85rem;margin-bottom:12px;display:none;">
+      ❌ Invalid credentials. Try admin / nuamah2025
+    </div>
+    <button class="btn-primary" style="width:100%;justify-content:center;" onclick="doAdminLogin()">
+      Login to Dashboard
+    </button>
+    <button class="btn-outline" style="width:100%;justify-content:center;margin-top:12px;" onclick="closeAdminLogin()">
+      Cancel
+    </button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- EDIT ITEM MODAL                            -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="modal-overlay" id="editItemModal">
+  <div class="modal-box" style="max-width:600px;">
+    <button class="modal-close" onclick="closeEditModal()">✕</button>
+    <h3 id="editModalTitle" style="margin-bottom:24px;">Edit Menu Item</h3>
+    <input type="hidden" id="editItemId">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+      <!-- Left col -->
+      <div>
+        <!-- Drag & Drop Image Upload -->
+        <div class="form-group">
+          <label>Food Image</label>
+          <div class="img-upload-zone" id="editImgZone" onclick="document.getElementById('editImgFile').click()"
+            ondragover="event.preventDefault();this.classList.add('drag-over')"
+            ondragleave="this.classList.remove('drag-over')"
+            ondrop="handleImgDrop(event,'edit')">
+            <img id="editImgPreview" src="" alt="" style="display:none;width:100%;height:120px;object-fit:cover;border-radius:8px;">
+            <div id="editImgPlaceholder">
+              <div style="font-size:2rem;margin-bottom:6px;">📷</div>
+              <div style="font-size:.82rem;color:var(--text-muted);">Drop image or click to upload</div>
+            </div>
+          </div>
+          <input type="file" id="editImgFile" accept="image/*" style="display:none" onchange="handleImgFile(event,'edit')">
+          <div style="margin-top:8px;">
+            <label style="font-size:.8rem;color:var(--text-muted);">Or paste image URL</label>
+            <input type="text" id="editImgUrl" placeholder="https://..." oninput="previewImgUrl(this,'edit')">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Food Name *</label>
+          <input type="text" id="editName" placeholder="e.g. Fufu & Light Soup">
+        </div>
+        <div class="form-group">
+          <label>Price (GH₵) *</label>
+          <input type="number" id="editPrice" placeholder="25" min="1" max="500">
+        </div>
+      </div>
+      <!-- Right col -->
+      <div>
+        <div class="form-group">
+          <label>Category *</label>
+          <select id="editCat">
+            <option value="rice">Rice Dishes</option>
+            <option value="traditional">Traditional</option>
+            <option value="special">Specials</option>
+            <option value="drinks">Drinks</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Badge</label>
+          <select id="editBadge">
+            <option value="">None</option>
+            <option value="bestseller">🔥 Best Seller</option>
+            <option value="popular">⭐ Popular</option>
+            <option value="chef">👨‍🍳 Chef's Pick</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Availability</label>
+          <div style="display:flex;gap:12px;margin-top:8px;">
+            <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:.9rem;">
+              <input type="radio" name="editAvail" id="editAvailOn" value="available" style="accent-color:var(--gold)"> Available
+            </label>
+            <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:.9rem;">
+              <input type="radio" name="editAvail" id="editAvailOff" value="unavailable" style="accent-color:var(--gold)"> Sold Out
+            </label>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Stock Status</label>
+          <select id="editStock">
+            <option value="in_stock">In Stock</option>
+            <option value="low_stock">Low Stock</option>
+            <option value="out_of_stock">Out of Stock</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Description *</label>
+      <textarea id="editDesc" rows="3" placeholder="Describe this dish..."></textarea>
+    </div>
+    <div style="display:flex;gap:12px;margin-top:8px;">
+      <button class="btn-primary" id="editSaveBtn" style="flex:1;justify-content:center;" onclick="saveEditItem()">
+        <span id="editSaveTxt">💾 Save Changes</span>
+        <span id="editSpinner" style="display:none">⏳ Saving...</span>
+      </button>
+      <button class="btn-outline" style="padding:14px 24px;" onclick="closeEditModal()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- DELETE CONFIRM MODAL                       -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="modal-overlay" id="deleteConfirmModal">
+  <div class="modal-box" style="max-width:400px;text-align:center;">
+    <div style="font-size:3rem;margin-bottom:12px;">🗑️</div>
+    <h3 style="margin-bottom:8px;">Delete Item?</h3>
+    <p style="color:var(--text-muted);margin-bottom:8px;">Are you sure you want to delete</p>
+    <p id="deleteItemName" style="color:var(--gold-light);font-weight:700;font-size:1.05rem;margin-bottom:24px;"></p>
+    <p style="color:var(--text-muted);font-size:.85rem;margin-bottom:28px;">This action cannot be undone. The item will be permanently removed from the menu.</p>
+    <div style="display:flex;gap:12px;">
+      <button class="btn-outline" style="flex:1;" onclick="closeDeleteModal()">Cancel</button>
+      <button id="confirmDeleteBtn" style="flex:1;background:#C0392B;color:#fff;border:none;border-radius:50px;padding:14px;font-family:'DM Sans',sans-serif;font-weight:700;cursor:pointer;transition:.3s;font-size:.95rem;"
+        onclick="confirmDelete()">
+        <span id="deleteBtnTxt">🗑 Delete</span>
+        <span id="deleteSpinner" style="display:none">⏳ Deleting...</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- BULK DELETE CONFIRM MODAL                  -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="modal-overlay" id="bulkDeleteModal">
+  <div class="modal-box" style="max-width:400px;text-align:center;">
+    <div style="font-size:3rem;margin-bottom:12px;">⚠️</div>
+    <h3 style="margin-bottom:8px;">Bulk Delete</h3>
+    <p id="bulkDeleteMsg" style="color:var(--text-muted);margin-bottom:28px;"></p>
+    <div style="display:flex;gap:12px;">
+      <button class="btn-outline" style="flex:1;" onclick="document.getElementById('bulkDeleteModal').classList.remove('open')">Cancel</button>
+      <button style="flex:1;background:#C0392B;color:#fff;border:none;border-radius:50px;padding:14px;font-family:'DM Sans',sans-serif;font-weight:700;cursor:pointer;"
+        onclick="confirmBulkDelete()">Delete All Selected</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- ADMIN PANEL (FULL DASHBOARD)               -->
+<!-- ═══════════════════════════════════════════ -->
+<div id="admin-panel">
+  <!-- Sidebar -->
+  <div class="admin-sidebar" id="adminSidebar">
+    <div class="sidebar-logo">
+      <span>🍽</span>
+      <div>
+        <div style="font-family:'Playfair Display',serif;font-size:1rem;color:var(--gold-light);font-weight:700;">NUAMAH'S</div>
+        <div style="font-size:.7rem;color:var(--text-muted);letter-spacing:1px;">KITCHEN ADMIN</div>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <button class="sidebar-item active" onclick="adminTab(this,'aOrders')" data-section="aOrders">
+        <span>📋</span> Orders
+        <span class="sidebar-badge" id="pendingBadge">3</span>
+      </button>
+      <button class="sidebar-item" onclick="adminTab(this,'aMenu')" data-section="aMenu">
+        <span>🍛</span> Menu Management
+      </button>
+      <button class="sidebar-item" onclick="adminTab(this,'aAnalytics')" data-section="aAnalytics">
+        <span>📊</span> Analytics
+      </button>
+      <button class="sidebar-item" onclick="adminTab(this,'aReviews')" data-section="aReviews">
+        <span>⭐</span> Reviews
+      </button>
+      <button class="sidebar-item" onclick="adminTab(this,'aDelivery')" data-section="aDelivery">
+        <span>🛵</span> Deliveries
+      </button>
+    </nav>
+    <div class="sidebar-footer">
+      <div style="font-size:.8rem;color:var(--text-muted);margin-bottom:4px;">Logged in as</div>
+      <div style="color:var(--gold-light);font-weight:600;font-size:.9rem;">Admin</div>
+      <button class="btn-outline" style="width:100%;margin-top:12px;padding:9px;font-size:.82rem;" onclick="logoutAdmin()">🔓 Logout</button>
+    </div>
+  </div>
+
+  <!-- Main content -->
+  <div class="admin-main">
+    <!-- Top bar -->
+    <div class="admin-topbar">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+        <h2 id="adminPageTitle" style="font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--text);">Orders</h2>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;">
+        <div style="font-size:.8rem;color:var(--text-muted);" id="adminClock"></div>
+        <button class="theme-toggle" onclick="toggleAdminTheme()" title="Toggle theme">🌙</button>
+        <button class="btn-outline" style="padding:8px 16px;font-size:.8rem;" onclick="closeAdmin()">✕ Exit</button>
+      </div>
+    </div>
+
+    <div class="admin-body">
+
+      <!-- ── ORDERS ── -->
+      <div class="admin-section active" id="aOrders">
+        <div class="stats-grid" style="margin-bottom:28px;">
+          <div class="stat-card"><span class="stat-num" id="statTodayOrders">0</span><div class="stat-label">Today's Orders</div></div>
+          <div class="stat-card"><span class="stat-num" id="statRevenue">GH₵0</span><div class="stat-label">Today's Revenue</div></div>
+          <div class="stat-card"><span class="stat-num" id="statPending">0</span><div class="stat-label">Pending</div></div>
+          <div class="stat-card"><span class="stat-num">4.7★</span><div class="stat-label">Avg. Rating</div></div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:20px;">
+          <input type="text" id="orderSearch" placeholder="🔍 Search orders..." style="flex:1;min-width:200px;" oninput="filterOrders()">
+          <select id="orderStatusFilter" style="padding:11px 14px;background:var(--card-bg);border:1px solid var(--border);border-radius:10px;color:var(--text);font-family:'DM Sans',sans-serif;" onchange="filterOrders()">
+            <option value="">All Statuses</option>
+            <option value="new">New</option>
+            <option value="prep">Preparing</option>
+            <option value="ready">Ready</option>
+            <option value="done">Delivered</option>
+          </select>
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="admin-table">
+            <thead>
+              <tr><th>#</th><th>Customer</th><th>Items</th><th>Total</th><th>Type</th><th>Payment</th><th>Status</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="adminOrdersBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ── MENU MANAGEMENT ── -->
+      <div class="admin-section" id="aMenu">
+        <!-- Add / Edit form -->
+        <div class="menu-mgmt-grid">
+          <div>
+            <div style="background:var(--card-bg);border:1px solid var(--border);border-radius:20px;padding:28px;">
+              <h4 style="color:var(--gold-light);margin-bottom:20px;font-family:'Playfair Display',serif;font-size:1.15rem;">➕ Add New Item</h4>
+              <!-- Image Upload -->
+              <div class="form-group">
+                <label>Food Image</label>
+                <div class="img-upload-zone" id="addImgZone" onclick="document.getElementById('addImgFile').click()"
+                  ondragover="event.preventDefault();this.classList.add('drag-over')"
+                  ondragleave="this.classList.remove('drag-over')"
+                  ondrop="handleImgDrop(event,'add')">
+                  <img id="addImgPreview" src="" alt="" style="display:none;width:100%;height:120px;object-fit:cover;border-radius:8px;">
+                  <div id="addImgPlaceholder">
+                    <div style="font-size:2rem;margin-bottom:6px;">📷</div>
+                    <div style="font-size:.82rem;color:var(--text-muted);">Drag & drop or click to upload</div>
+                  </div>
+                </div>
+                <input type="file" id="addImgFile" accept="image/*" style="display:none" onchange="handleImgFile(event,'add')">
+                <div style="margin-top:8px;">
+                  <label style="font-size:.8rem;color:var(--text-muted);">Or paste image URL</label>
+                  <input type="text" id="addImgUrl" placeholder="https://..." oninput="previewImgUrl(this,'add')">
+                </div>
+              </div>
+              <div class="form-group"><label>Food Name *</label><input type="text" id="addName" placeholder="e.g. Fufu & Light Soup"></div>
+              <div class="form-group"><label>Description *</label><textarea id="addDesc" rows="2" placeholder="Describe this dish..."></textarea></div>
+              <div class="form-row">
+                <div class="form-group"><label>Price (GH₵) *</label><input type="number" id="addPrice" placeholder="25" min="1"></div>
+                <div class="form-group"><label>Category *</label>
+                  <select id="addCat">
+                    <option value="rice">Rice Dishes</option>
+                    <option value="traditional">Traditional</option>
+                    <option value="special">Specials</option>
+                    <option value="drinks">Drinks</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group"><label>Badge</label>
+                  <select id="addBadge">
+                    <option value="">None</option>
+                    <option value="bestseller">🔥 Best Seller</option>
+                    <option value="popular">⭐ Popular</option>
+                    <option value="chef">👨‍🍳 Chef's Pick</option>
+                  </select>
+                </div>
+                <div class="form-group"><label>Availability</label>
+                  <select id="addAvail">
+                    <option value="available">Available</option>
+                    <option value="unavailable">Sold Out</option>
+                  </select>
+                </div>
+              </div>
+              <button class="btn-primary" id="addItemBtn" style="width:100%;justify-content:center;" onclick="addNewItem()">
+                <span id="addItemTxt">➕ Add to Menu</span>
+                <span id="addSpinner" style="display:none">⏳ Saving...</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Items List -->
+          <div>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px;">
+              <input type="text" id="menuSearch" placeholder="🔍 Search menu..." style="flex:1;min-width:160px;" oninput="renderAdminMenuList()">
+              <select id="menuCatFilter" style="padding:11px 14px;background:var(--card-bg);border:1px solid var(--border);border-radius:10px;color:var(--text);font-family:'DM Sans',sans-serif;" onchange="renderAdminMenuList()">
+                <option value="">All Categories</option>
+                <option value="rice">Rice Dishes</option>
+                <option value="traditional">Traditional</option>
+                <option value="special">Specials</option>
+                <option value="drinks">Drinks</option>
+              </select>
+              <button id="bulkDeleteBtn" class="btn-outline" style="padding:10px 16px;font-size:.82rem;color:#E74C3C;border-color:#E74C3C;display:none;" onclick="initBulkDelete()">
+                🗑 Delete Selected
+              </button>
+            </div>
+            <div id="adminMenuList" style="display:flex;flex-direction:column;gap:12px;max-height:72vh;overflow-y:auto;padding-right:4px;"></div>
+            <div id="menuPagination" style="display:flex;justify-content:center;gap:8px;margin-top:16px;flex-wrap:wrap;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── ANALYTICS ── -->
+      <div class="admin-section" id="aAnalytics">
+        <div class="stats-grid" style="margin-bottom:28px;">
+          <div class="stat-card"><span class="stat-num" id="aWeekRev">GH₵0</span><div class="stat-label">This Week</div></div>
+          <div class="stat-card"><span class="stat-num" id="aMonthRev">GH₵0</span><div class="stat-label">This Month</div></div>
+          <div class="stat-card"><span class="stat-num" id="aTotalOrders">0</span><div class="stat-label">Total Orders</div></div>
+          <div class="stat-card"><span class="stat-num" id="aMenuCount">0</span><div class="stat-label">Menu Items</div></div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;">
+          <div style="background:var(--card-bg);border:1px solid var(--border);border-radius:16px;padding:24px;">
+            <h4 style="color:var(--gold-light);margin-bottom:16px;font-family:'Playfair Display',serif;">Top Selling Items</h4>
+            <div id="topSellingList"></div>
+          </div>
+          <div style="background:var(--card-bg);border:1px solid var(--border);border-radius:16px;padding:24px;">
+            <h4 style="color:var(--gold-light);margin-bottom:16px;font-family:'Playfair Display',serif;">Category Breakdown</h4>
+            <div id="catBreakdown"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── REVIEWS ── -->
+      <div class="admin-section" id="aReviews">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:12px;">
+          <h3 style="font-family:'Playfair Display',serif;color:var(--text);">Customer Reviews (${reviews.length})</h3>
+        </div>
+        <div id="adminReviewsList"></div>
+      </div>
+
+      <!-- ── DELIVERIES ── -->
+      <div class="admin-section" id="aDelivery">
+        <h3 style="font-family:'Playfair Display',serif;color:var(--text);margin-bottom:20px;">Delivery Requests</h3>
+        <div style="overflow-x:auto;">
+          <table class="admin-table">
+            <thead>
+              <tr><th>#</th><th>Customer</th><th>Phone</th><th>Address</th><th>Items</th><th>Total</th><th>Status</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="adminDeliveryBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </div><!-- /admin-body -->
+  </div><!-- /admin-main -->
+</div><!-- /admin-panel -->
+
+<script>
+// ─── DATA ───
+const menuItems = [
+  {id:1,name:'Jollof Rice + Grilled Chicken',desc:'Our signature smoky jollof rice served with tender marinated grilled chicken and fresh salad.',price:25,img:'https://images.unsplash.com/photo-1567364816519-cbc9c4ffe1eb?w=500&q=80',badge:'bestseller',cat:'rice'},
+  {id:2,name:'Fried Rice + Chicken',desc:'Wok-fried rice with mixed vegetables and seasoned chicken pieces — a customer favourite.',price:25,img:'https://images.unsplash.com/photo-1512058564366-18510be2db19?w=500&q=80',badge:'popular',cat:'rice'},
+  {id:3,name:'Rice Balls & Groundnut Soup',desc:'Smooth rice balls in rich, fragrant groundnut soup with beef or chicken. Pure Ghanaian soul food.',price:30,img:'https://images.unsplash.com/photo-1604329760661-e71dc83f8f26?w=500&q=80',badge:'chef',cat:'traditional'},
+  {id:4,name:'Banku & Tilapia',desc:'Smooth fermented banku with a whole grilled tilapia, pepper sauce and garden salad.',price:35,img:'https://images.unsplash.com/photo-1580822184713-fc5400e7fe10?w=500&q=80',badge:'bestseller',cat:'traditional'},
+  {id:5,name:'Waakye',desc:'Classic Ghanaian waakye with a variety of stew, fish, spaghetti, fried plantain and all the works.',price:15,img:'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=500&q=80',badge:'popular',cat:'traditional'},
+  {id:6,name:'Shawarma',desc:'Freshly made shawarma loaded with seasoned chicken, fresh veggies and creamy sauce.',price:25,img:'https://images.unsplash.com/photo-1565299715199-866c917206bb?w=500&q=80',badge:'chef',cat:'special'},
+  {id:7,name:'Soft Drinks & Juices',desc:'A wide selection of chilled soft drinks, Alvaro, Malta, Lucozade and fresh fruit juices.',price:5,img:'https://images.unsplash.com/photo-1604329760661-e71dc83f8f26?w=500&q=80',badge:null,cat:'drinks'},
+];
+
+const reviews = [
+  {name:'Kofi Asante',init:'KA',text:'The food is delicious and affordable. I come here every week for the jollof rice — it never disappoints! Best restaurant in Kumasi.',stars:5,date:'2 weeks ago'},
+  {name:'Ama Boateng',init:'AB',text:'The environment is clean, well organised and very welcoming. The staff are always smiling and helpful. Love this place!',stars:5,date:'1 month ago'},
+  {name:'Kwame Mensah',init:'KM',text:'Their fried rice and grilled chicken are absolutely amazing. The portion sizes are generous for the price. Highly recommend!',stars:5,date:'3 weeks ago'},
+  {name:'Adwoa Osei',init:'AO',text:'Excellent customer service and fast delivery. My order arrived hot and on time. Will definitely order again! ⭐⭐⭐⭐⭐',stars:5,date:'1 week ago'},
+  {name:'Yaw Darko',init:'YD',text:'The waakye here is on another level. Everything is fresh and the stew is so rich. Truly Kumasi\'s favourite kitchen.',stars:5,date:'2 months ago'},
+  {name:'Efua Asiedu',init:'EA',text:'Came in with family on a Sunday and everyone was satisfied. Great food, fair prices and a clean environment. We\'ll be back!',stars:4,date:'3 months ago'},
+];
+
+const faqs = [
+  {q:'What are your opening hours?',a:'We are open daily from early morning until 10:30 PM. No reservation needed for walk-in dining!'},
+  {q:'Do you offer food delivery?',a:'Yes! We deliver to all areas in Kumasi. Call or WhatsApp us on 024 423 0504 to place your delivery order. You can also order directly on this website.'},
+  {q:'What is your price range?',a:'Our meals are very affordable — ranging from GH₵1 to GH₵50. We believe great food shouldn\'t cost a fortune!'},
+  {q:'Can I pay with Mobile Money?',a:'Absolutely. We accept MTN MoMo, Vodafone Cash, AirtelTigo Money, as well as cash and bank cards.'},
+  {q:'Do you do catering for events?',a:'Yes, we offer catering services for weddings, parties, corporate events and more. Call us to discuss your requirements.'},
+  {q:'Where exactly are you located?',a:'We are located on New Bekwai Road, Kumasi, Ghana. You can find us on Google Maps by searching "Nuamah\'s Kitchen Kumasi".'},
+];
+
+const adminOrders = [
+  {id:'#NK001',customer:'Kofi Mensah',items:'Jollof x2, Soft Drink',total:'GH₵55',type:'Delivery',payment:'MoMo',status:'new'},
+  {id:'#NK002',customer:'Ama Oteng',items:'Banku & Tilapia x1',total:'GH₵35',type:'Dine-In',payment:'Cash',status:'prep'},
+  {id:'#NK003',customer:'Kwaku Acheampong',items:'Waakye x3',total:'GH₵45',type:'Takeout',payment:'MoMo',status:'ready'},
+  {id:'#NK004',customer:'Akosua Nyarko',items:'Shawarma x2, Juice',total:'GH₵55',type:'Delivery',payment:'Card',status:'done'},
+];
+
+// ─── CART STATE ───
+let cart = [];
+let selectedPayment = 'momo';
+
+// ─── RENDER MENU ───
+function renderMenu(cat = 'all') {
+  const grid = document.getElementById('menuGrid');
+  const items = cat === 'all' ? menuItems : menuItems.filter(m => m.cat === cat);
+  grid.innerHTML = items.map(item => {
+    const badge = item.badge === 'bestseller'
+      ? `<span class="badge-bestseller">🔥 Best Seller</span>`
+      : item.badge === 'popular'
+      ? `<span class="badge-popular">⭐ Popular</span>`
+      : item.badge === 'chef'
+      ? `<span class="badge-chef">👨‍🍳 Chef's Pick</span>`
+      : '';
+    return `
+    <div class="menu-card reveal">
+      <div class="menu-img">
+        <img src="${item.img}" alt="${item.name}" loading="lazy">
+        <div class="menu-img-overlay"></div>
+        ${badge}
+      </div>
+      <div class="menu-body">
+        <h3>${item.name}</h3>
+        <p>${item.desc}</p>
+        <div class="menu-card-footer">
+          <span class="menu-price">GH₵${item.price}</span>
+          <button class="add-btn" onclick="addToCart(${item.id})" title="Add to cart">+</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+  observeReveal();
+}
+
+// ─── FILTER ───
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', function() {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    this.classList.add('active');
+    renderMenu(this.dataset.cat);
+  });
+});
+
+// ─── REVIEWS ───
+function renderReviews() {
+  const grid = document.getElementById('reviewsGrid');
+  grid.innerHTML = reviews.map(r => `
+    <div class="review-card reveal">
+      <div class="review-top">
+        <div class="reviewer-avatar">${r.init}</div>
+        <div>
+          <div class="reviewer-name">${r.name}</div>
+          <div class="review-stars">${'★'.repeat(r.stars)}${'☆'.repeat(5-r.stars)}</div>
+        </div>
+      </div>
+      <p class="review-text">"${r.text}"</p>
+      <div class="review-date">${r.date}</div>
+      <div class="google-badge"><span>🌐</span> Google Review</div>
+    </div>`
+  ).join('');
+}
+
+// ─── FAQ ───
+function renderFAQ() {
+  const list = document.getElementById('faqList');
+  list.innerHTML = faqs.map((f,i) => `
+    <div class="faq-item" id="faq${i}">
+      <div class="faq-q" onclick="toggleFAQ(${i})">
+        <span>${f.q}</span>
+        <div class="faq-toggle">+</div>
+      </div>
+      <div class="faq-a">${f.a}</div>
+    </div>`
+  ).join('');
+}
+function toggleFAQ(i) {
+  const el = document.getElementById('faq'+i);
+  const wasOpen = el.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(f => f.classList.remove('open'));
+  if(!wasOpen) el.classList.add('open');
+}
+
+// ─── CART ───
+function addToCart(id) {
+  const item = menuItems.find(m => m.id === id);
+  const existing = cart.find(c => c.id === id);
+  if(existing) existing.qty++;
+  else cart.push({...item, qty:1});
+  updateCart();
+  showToast(`✅ ${item.name} added to cart!`);
+}
+
+function removeFromCart(id) {
+  cart = cart.filter(c => c.id !== id);
+  updateCart();
+}
+
+function changeQty(id, delta) {
+  const item = cart.find(c => c.id === id);
+  if(!item) return;
+  item.qty += delta;
+  if(item.qty <= 0) removeFromCart(id);
+  else updateCart();
+}
+
+function updateCart() {
+  const count = cart.reduce((s,i) => s + i.qty, 0);
+  const total = cart.reduce((s,i) => s + i.price * i.qty, 0);
+  const countEl = document.getElementById('cartCount');
+  countEl.textContent = count;
+  countEl.classList.toggle('hidden', count === 0);
+  document.getElementById('cartTotal').textContent = `GH₵${total}`;
+  document.getElementById('checkoutTotal').textContent = `GH₵${total}`;
+  renderCartItems();
+}
+
+function renderCartItems() {
+  const el = document.getElementById('cartItems');
+  if(cart.length === 0) {
+    el.innerHTML = `<div class="cart-empty"><span class="big-emoji">🍽</span><p>Your cart is empty.<br>Add some delicious meals!</p></div>`;
+    return;
+  }
+  el.innerHTML = cart.map(item => `
+    <div class="cart-item">
+      <img class="cart-item-img" src="${item.img}" alt="${item.name}">
+      <div class="cart-item-info">
+        <div class="cart-item-name">${item.name}</div>
+        <div class="cart-item-price">GH₵${item.price * item.qty}</div>
+        <div class="qty-control">
+          <button class="qty-btn" onclick="changeQty(${item.id},-1)">−</button>
+          <span class="qty-num">${item.qty}</span>
+          <button class="qty-btn" onclick="changeQty(${item.id},1)">+</button>
+          <button class="remove-btn" onclick="removeFromCart(${item.id})">Remove</button>
+        </div>
+      </div>
+    </div>`
+  ).join('');
+}
+
+function toggleCart() {
+  document.getElementById('cartDrawer').classList.toggle('open');
+  document.getElementById('cartOverlay').classList.toggle('open');
+}
+
+// ─── CHECKOUT ───
+function openCheckout() {
+  if(cart.length === 0) { showToast('⚠️ Your cart is empty!'); return; }
+  toggleCart();
+  buildOrderSummary();
+  document.getElementById('checkoutModal').classList.add('open');
+  document.getElementById('checkoutStep1').style.display = 'block';
+  document.getElementById('checkoutStep2').style.display = 'none';
+}
+
+function closeCheckout() {
+  document.getElementById('checkoutModal').classList.remove('open');
+}
+
+function buildOrderSummary() {
+  const total = cart.reduce((s,i) => s + i.price * i.qty, 0);
+  const delivery = document.getElementById('coType')?.value === 'delivery' ? 5 : 0;
+  document.getElementById('orderSummaryMini').innerHTML = `
+    <h4>Order Summary</h4>
+    ${cart.map(i => `<div class="order-sum-row"><span>${i.name} x${i.qty}</span><span>GH₵${i.price*i.qty}</span></div>`).join('')}
+    <div class="order-sum-row"><span>Delivery fee</span><span>GH₵${delivery}</span></div>
+    <div class="order-sum-row total"><span>Total</span><span>GH₵${total + delivery}</span></div>`;
+}
+
+function toggleDelivery() {
+  const type = document.getElementById('coType').value;
+  document.getElementById('deliveryAddress').style.display = type === 'delivery' ? 'block' : 'none';
+  buildOrderSummary();
+}
+
+function selectPayment(el, method) {
+  document.querySelectorAll('.payment-method').forEach(m => m.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedPayment = method;
+  document.getElementById('momoDetails').style.display = method === 'momo' ? 'block' : 'none';
+}
+
+function placeOrder() {
+  const name = document.getElementById('coName').value.trim();
+  const phone = document.getElementById('coPhone').value.trim();
+  if(!name || !phone) { showToast('⚠️ Please fill in your name and phone!'); return; }
+  document.getElementById('confirmPhone').textContent = phone;
+  document.getElementById('checkoutStep1').style.display = 'none';
+  document.getElementById('checkoutStep2').style.display = 'block';
+  cart = [];
+  updateCart();
+  // Add to admin mock orders
+  setTimeout(() => simulateOrderProgress(), 2000);
+}
+
+function simulateOrderProgress() {
+  // Visual tracking update simulation
+  setTimeout(() => {
+    document.getElementById('ts2').classList.remove('active');
+    document.getElementById('ts2').classList.add('done');
+    document.getElementById('ts2').querySelector('.step-dot').textContent = '✓';
+    document.getElementById('ts3').classList.add('active');
+  }, 4000);
+  setTimeout(() => {
+    document.getElementById('ts3').classList.remove('active');
+    document.getElementById('ts3').classList.add('done');
+    document.getElementById('ts3').querySelector('.step-dot').textContent = '✓';
+    document.getElementById('ts4').classList.add('active');
+  }, 8000);
+}
+
+function orderWhatsApp() {
+  if(cart.length === 0) { showToast('⚠️ Your cart is empty!'); return; }
+  const total = cart.reduce((s,i) => s + i.price * i.qty, 0);
+  const items = cart.map(i => `• ${i.name} x${i.qty} = GH₵${i.price*i.qty}`).join('\n');
+  const msg = encodeURIComponent(`Hi Nuamah's Kitchen! 👋\n\nI'd like to order:\n${items}\n\n*Total: GH₵${total}*\n\nPlease confirm my order. Thank you!`);
+  window.open(`https://wa.me/233244230504?text=${msg}`, '_blank');
+}
+
+// ─── FORMS ───
+function submitReservation() {
+  const name = document.getElementById('resName').value.trim();
+  const phone = document.getElementById('resPhone').value.trim();
+  const date = document.getElementById('resDate').value;
+  if(!name || !phone || !date) { showToast('⚠️ Please fill all required fields!'); return; }
+  document.getElementById('resSuccess').classList.add('show');
+  document.getElementById('resName').value='';
+  document.getElementById('resPhone').value='';
+  showToast('🎉 Reservation confirmed!');
+}
+
+function submitContact() {
+  const name = document.getElementById('cName').value.trim();
+  const msg = document.getElementById('cMsg').value.trim();
+  if(!name || !msg) { showToast('⚠️ Please fill in all fields!'); return; }
+  document.getElementById('contactSuccess').classList.add('show');
+  document.getElementById('cName').value='';
+  document.getElementById('cPhone').value='';
+  document.getElementById('cMsg').value='';
+  showToast('✅ Message sent!');
+}
+
+// ─── TOAST ───
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+// ─── NAV ───
+window.addEventListener('scroll', () => {
+  document.getElementById('mainNav').classList.toggle('scrolled', window.scrollY > 60);
+});
+
+function toggleMenu() {
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+
+// ─── PERSISTENT DB ───
+const DB = {
+  get(key){ try{ const v=localStorage.getItem(key); return v?JSON.parse(v):null; }catch{return null;} },
+  set(key,val){ try{ localStorage.setItem(key,JSON.stringify(val)); }catch{} },
+};
+
+async function syncMenuFromDB() {
+  const stored = DB.get('nk_menu');
+  if(stored && stored.length > 0) {
+    menuItems.length = 0;
+    stored.forEach(i => menuItems.push({...i, cat: i.cat || (i.category||'').toLowerCase().replace(' ','')}));
+  } else {
+    DB.set('nk_menu', menuItems);
+  }
+}
+
+async function syncAndRenderMenu() {
+  await syncMenuFromDB();
+  renderMenu(document.querySelector('.filter-btn.active')?.dataset?.cat || 'all');
+  observeReveal();
+}
+
+// ─── ADMIN ───
+function openAdmin() {
+  const pw = prompt('Enter admin password:');
+  if(pw === 'nuamah2025') {
+    document.getElementById('admin-panel').classList.add('open');
+    syncMenuFromDB().then(()=>{
+      renderAdminOrders();
+      renderAdminMenu();
+      renderAdminReviews();
+    });
+  } else if(pw !== null) {
+    showToast('❌ Incorrect password');
+  }
+}
+
+function closeAdmin() {
+  document.getElementById('admin-panel').classList.remove('open');
+  syncAndRenderMenu();
+}
+
+function adminTab(btn, sectionId) {
+  document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.admin-section').forEach(s => s.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById(sectionId).classList.add('active');
+  if(sectionId === 'aMenu') renderAdminMenu();
+}
+
+function renderAdminOrders() {
+  const statusMap = {new:'status-new',prep:'status-prep',ready:'status-ready',done:'status-done'};
+  const statusLabel = {new:'New',prep:'Preparing',ready:'Ready',done:'Delivered'};
+  document.getElementById('adminOrdersBody').innerHTML = adminOrders.map(o => `
+    <tr>
+      <td>${o.id}</td><td>${o.customer}</td><td>${o.items}</td>
+      <td style="color:var(--gold-light)">${o.total}</td>
+      <td>${o.type}</td><td>${o.payment}</td>
+      <td><span class="status-badge ${statusMap[o.status]}">${statusLabel[o.status]}</span></td>
+      <td><button class="filter-btn" style="padding:6px 12px;font-size:.75rem;"
+        onclick="cycleOrderStatus('${o.id}')">Update</button></td>
+    </tr>`).join('');
+}
+
+function cycleOrderStatus(id) {
+  const cycle = {new:'prep',prep:'ready',ready:'done',done:'done'};
+  const o = adminOrders.find(x=>x.id===id);
+  if(!o||o.status==='done'){showToast('Order already delivered');return;}
+  o.status = cycle[o.status];
+  renderAdminOrders();
+  showToast('✅ Order #'+id+' updated to: '+o.status);
+}
+
+function renderAdminMenu() {
+  const badgeLabels = {bestseller:'🔥 Best Seller',popular:'⭐ Popular',chef:"👨‍🍳 Chef's Pick",none:''};
+  document.getElementById('adminMenuList').innerHTML = `
+    <div style="background:var(--card-bg);border:1px solid var(--border);border-radius:16px;padding:24px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+        <h4 style="color:var(--gold-light);">Menu Items (${menuItems.length})</h4>
+        <input id="adminSearch" placeholder="🔍 Search items..." oninput="filterAdminList()"
+          style="background:rgba(255,255,255,.06);border:1px solid var(--border);border-radius:8px;
+          color:var(--text);padding:7px 12px;font-size:.82rem;width:200px;outline:none;font-family:inherit;">
+      </div>
+      <div id="adminItemsList">
+        ${menuItems.map(i => `
+          <div class="adminRow" data-name="${i.name.toLowerCase()}" style="display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--border);">
+            <img src="${i.img||''}" onerror="this.src='https://images.unsplash.com/photo-1567364816519-cbc9c4ffe1eb?w=80&q=60'"
+              style="width:52px;height:44px;border-radius:8px;object-fit:cover;flex-shrink:0;">
+            <div style="flex:1;min-width:0;">
+              <div style="color:var(--text);font-size:.875rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${i.name}</div>
+              <div style="color:var(--text-muted);font-size:.78rem;">GH₵${i.price} · ${i.category||i.cat} ${badgeLabels[i.badge]||''}</div>
+            </div>
+            <span style="background:${i.available!==false?'rgba(39,174,96,.15)':'rgba(231,76,60,.15)'};
+              color:${i.available!==false?'#27AE60':'#E74C3C'};
+              padding:3px 10px;border-radius:20px;font-size:.7rem;font-weight:700;white-space:nowrap;flex-shrink:0;">
+              ${i.available!==false?'● Live':'● Hidden'}
+            </span>
+            <div style="display:flex;gap:6px;flex-shrink:0;">
+              <button class="filter-btn" style="padding:6px 12px;font-size:.75rem;"
+                onclick="openEditModal('${i.id}')">✏️ Edit</button>
+              <button class="filter-btn" style="padding:6px 12px;font-size:.75rem;border-color:rgba(231,76,60,.3);color:#E74C3C;"
+                onclick="confirmDeleteItem('${i.id}','${i.name.replace(/'/g,"\\'")}')">🗑</button>
+            </div>
+          </div>`).join('')}
+      </div>
+    </div>`;
+}
+
+function filterAdminList() {
+  const q = document.getElementById('adminSearch').value.toLowerCase();
+  document.querySelectorAll('.adminRow').forEach(r => {
+    r.style.display = r.dataset.name.includes(q) ? '' : 'none';
+  });
+}
+
+function adminFormHTML(item) {
+  const cats = ['Rice Dishes','Traditional','Specials','Drinks','Snacks'];
+  const badges = [{v:'none',l:'None'},{v:'bestseller',l:'🔥 Best Seller'},{v:'popular',l:'⭐ Popular'},{v:'chef',l:"👨‍🍳 Chef's Pick"}];
+  const stocks = [{v:'in',l:'In Stock'},{v:'low',l:'Low Stock'},{v:'out',l:'Out of Stock'}];
+  const inp = (id,type,val,ph) => `<input id="${id}" type="${type}" value="${val||''}" placeholder="${ph||''}"
+    style="width:100%;background:rgba(255,255,255,.06);border:1px solid var(--border);border-radius:8px;
+    color:var(--text);padding:10px 14px;font-size:.875rem;font-family:inherit;outline:none;">`;
+  const sel = (id,opts,cur) => `<select id="${id}" style="width:100%;background:var(--dark3);border:1px solid var(--border);
+    border-radius:8px;color:var(--text);padding:10px 14px;font-size:.875rem;font-family:inherit;outline:none;">
+    ${opts.map(o=>`<option value="${o.v||o}"${(cur===( o.v||o))?` selected`:''}>${o.l||o}</option>`).join('')}</select>`;
+  return `<div style="display:flex;flex-direction:column;gap:14px;">
+    <div><label style="display:block;font-size:.8rem;font-weight:600;color:var(--text-muted);margin-bottom:5px;">Food Name *</label>${inp('af_name','text',item.name,'e.g. Jollof Rice + Chicken')}</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+      <div><label style="display:block;font-size:.8rem;font-weight:600;color:var(--text-muted);margin-bottom:5px;">Price (GH₵) *</label>${inp('af_price','number',item.price,'25')}</div>
+      <div><label style="display:block;font-size:.8rem;font-weight:600;color:var(--text-muted);margin-bottom:5px;">Category</label>${sel('af_category',cats,item.category||'Rice Dishes')}</div>
+    </div>
+    <div><label style="display:block;font-size:.8rem;font-weight:600;color:var(--text-muted);margin-bottom:5px;">Description *</label>
+      <textarea id="af_desc" rows="3" placeholder="Brief appetizing description..."
+        style="width:100%;background:rgba(255,255,255,.06);border:1px solid var(--border);border-radius:8px;
+        color:var(--text);padding:10px 14px;font-size:.875rem;font-family:inherit;outline:none;resize:vertical;">${item.desc||''}</textarea></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+      <div><label style="display:block;font-size:.8rem;font-weight:600;color:var(--text-muted);margin-bottom:5px;">Badge</label>${sel('af_badge',badges,item.badge||'none')}</div>
+      <div><label style="display:block;font-size:.8rem;font-weight:600;color:var(--text-muted);margin-bottom:5px;">Stock</label>${sel('af_stock',stocks,item.stock||'in')}</div>
+    </div>
+    <div>
+      <label style="display:block;font-size:.8rem;font-weight:600;color:var(--text-muted);margin-bottom:5px;">Image URL *</label>
+      ${inp('af_img','text',item.img,'https://images.unsplash.com/...')}
+      <div id="af_preview" style="margin-top:8px;${item.img?'':'display:none'}">
+        <img id="af_previewImg" src="${item.img||''}" style="width:80px;height:58px;object-fit:cover;border-radius:8px;border:1px solid var(--border);" onerror="this.parentElement.style.display='none'">
+      </div>
+    </div>
+    <label style="display:flex;align-items:center;gap:10px;cursor:pointer;">
+      <input type="checkbox" id="af_available" ${item.available!==false?'checked':''} style="width:18px;height:18px;accent-color:var(--gold);">
+      <span style="font-size:.875rem;font-weight:600;color:var(--text);">Available on Menu (visible to customers)</span>
+    </label>
+  </div>`;
+}
+
+function makeModal(id, title, bodyHTML, onSave, saveLabel) {
+  const existing = document.getElementById(id);
+  if(existing) existing.remove();
+  const m = document.createElement('div');
+  m.id = id;
+  m.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:3000;display:flex;align-items:center;justify-content:center;padding:16px;';
+  m.innerHTML = `
+    <div style="background:var(--dark2);border:1px solid var(--border);border-radius:20px;
+      width:100%;max-width:520px;max-height:90vh;overflow-y:auto;" onclick="event.stopPropagation()">
+      <div style="padding:18px 22px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;
+        position:sticky;top:0;background:var(--dark2);z-index:1;border-radius:20px 20px 0 0;">
+        <span style="font-family:'Playfair Display',serif;font-size:1.05rem;color:var(--gold-light);">${title}</span>
+        <button onclick="document.getElementById('${id}').remove()"
+          style="background:none;border:1px solid var(--border);border-radius:50%;width:28px;height:28px;
+          color:var(--text-muted);font-size:.9rem;cursor:pointer;line-height:28px;">✕</button>
+      </div>
+      <div style="padding:22px;">${bodyHTML}
+        <div style="display:grid;grid-template-columns:1fr 2fr;gap:12px;margin-top:20px;">
+          <button onclick="document.getElementById('${id}').remove()"
+            style="padding:11px;border-radius:50px;border:1.5px solid var(--border);background:transparent;color:var(--text-muted);font-weight:600;cursor:pointer;font-family:inherit;">Cancel</button>
+          <button id="${id}_saveBtn" onclick="(${onSave.toString()})()"
+            style="padding:11px;border-radius:50px;border:none;background:var(--gold);color:var(--dark);font-weight:700;cursor:pointer;font-family:inherit;font-size:.9rem;">
+            ${saveLabel}
+          </button>
+        </div>
+      </div>
+    </div>`;
+  m.addEventListener('click', ()=>m.remove());
+  document.body.appendChild(m);
+  // Wire image preview
+  setTimeout(()=>{
+    const imgInput = document.getElementById('af_img');
+    if(imgInput) imgInput.addEventListener('input', function(){
+      const prev = document.getElementById('af_preview');
+      const img = document.getElementById('af_previewImg');
+      if(this.value){ prev.style.display='block'; if(img)img.src=this.value; }
+      else prev.style.display='none';
+    });
+  }, 50);
+}
+
+function openAddItemModal() {
+  makeModal('addModal','➕ Add New Menu Item', adminFormHTML({}), async function() {
+    const name=document.getElementById('af_name').value.trim();
+    const price=Number(document.getElementById('af_price').value);
+    const desc=document.getElementById('af_desc').value.trim();
+    const img=document.getElementById('af_img').value.trim();
+    if(!name||!price||!desc||!img){showToast('⚠️ Please fill all required fields!');return;}
+    const btn=document.getElementById('addModal_saveBtn');
+    btn.textContent='⏳ Saving...';btn.disabled=true;
+    await new Promise(r=>setTimeout(r,500));
+    const newItem={
+      id:'m'+Date.now(), name, price, desc, img,
+      category:document.getElementById('af_category').value,
+      badge:document.getElementById('af_badge').value,
+      stock:document.getElementById('af_stock').value,
+      available:document.getElementById('af_available').checked,
+      cat:document.getElementById('af_category').value.toLowerCase().replace(' ',''),
+      orders:0, revenue:0, createdAt:new Date().toISOString().split('T')[0]
+    };
+    menuItems.unshift(newItem);
+    DB.set('nk_menu', menuItems);
+    document.getElementById('addModal').remove();
+    renderAdminMenu();
+    syncAndRenderMenu();
+    showToast('✅ "'+newItem.name+'" added to menu!');
+  }, '✅ Add to Menu');
+}
+
+function openEditModal(id) {
+  const item = menuItems.find(i=>i.id===id);
+  if(!item){showToast('❌ Item not found');return;}
+  makeModal('editModal','✏️ Edit: '+item.name, adminFormHTML(item), async function() {
+    const name=document.getElementById('af_name').value.trim();
+    const price=Number(document.getElementById('af_price').value);
+    const desc=document.getElementById('af_desc').value.trim();
+    const img=document.getElementById('af_img').value.trim();
+    if(!name||!price||!desc||!img){showToast('⚠️ Please fill all required fields!');return;}
+    const btn=document.getElementById('editModal_saveBtn');
+    btn.textContent='⏳ Updating...';btn.disabled=true;
+    await new Promise(r=>setTimeout(r,500));
+    const idx=menuItems.findIndex(i=>i.id===id);
+    if(idx===-1){showToast('❌ Item not found');return;}
+    menuItems[idx]={...menuItems[idx], name, price, desc, img,
+      category:document.getElementById('af_category').value,
+      badge:document.getElementById('af_badge').value,
+      stock:document.getElementById('af_stock').value,
+      available:document.getElementById('af_available').checked,
+      cat:document.getElementById('af_category').value.toLowerCase().replace(' ',''),
+    };
+    DB.set('nk_menu', menuItems);
+    document.getElementById('editModal').remove();
+    renderAdminMenu();
+    syncAndRenderMenu();
+    showToast('✅ "'+name+'" updated successfully!');
+  }, '✅ Save Changes');
+}
+
+function confirmDeleteItem(id, name) {
+  const existing = document.getElementById('delModal');
+  if(existing) existing.remove();
+  const m = document.createElement('div');
+  m.id='delModal';
+  m.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:3000;display:flex;align-items:center;justify-content:center;padding:16px;';
+  m.innerHTML=`
+    <div style="background:var(--dark2);border:1px solid var(--border);border-radius:20px;max-width:380px;width:100%;padding:36px;text-align:center;">
+      <div style="font-size:3rem;margin-bottom:12px;">⚠️</div>
+      <h3 style="color:var(--text);margin-bottom:10px;font-size:1.05rem;">Delete Menu Item?</h3>
+      <p style="color:var(--text-muted);font-size:.875rem;line-height:1.7;margin-bottom:24px;">
+        Permanently delete<br><strong style="color:var(--gold-light);">"${name}"</strong><br>from the menu? This cannot be undone.
+      </p>
+      <div style="display:flex;gap:12px;justify-content:center;">
+        <button onclick="document.getElementById('delModal').remove()"
+          style="padding:10px 22px;border-radius:50px;border:1.5px solid var(--border);background:transparent;color:var(--text-muted);font-weight:600;cursor:pointer;font-family:inherit;">Cancel</button>
+        <button onclick="executeDelete('${id}','${name.replace(/'/g,"\\'")}')" id="delBtn"
+          style="padding:10px 24px;border-radius:50px;border:none;background:#E74C3C;color:#fff;font-weight:700;cursor:pointer;font-family:inherit;">🗑 Delete</button>
+      </div>
+    </div>`;
+  m.addEventListener('click',()=>m.remove());
+  m.querySelector('div').addEventListener('click',e=>e.stopPropagation());
+  document.body.appendChild(m);
+}
+
+async function executeDelete(id, name) {
+  const btn = document.getElementById('delBtn');
+  btn.textContent='Deleting...'; btn.disabled=true;
+  await new Promise(r=>setTimeout(r,400));
+  const idx = menuItems.findIndex(i=>i.id===id);
+  if(idx!==-1) menuItems.splice(idx,1);
+  DB.set('nk_menu', menuItems);
+  document.getElementById('delModal').remove();
+  renderAdminMenu();
+  syncAndRenderMenu();
+  showToast('🗑 "'+name+'" removed from menu.');
+}
+
+function renderAdminReviews() {
+  document.getElementById('adminReviewsList').innerHTML = reviews.map(r => `
+    <div style="background:var(--card-bg);border:1px solid var(--border);border-radius:12px;padding:20px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:start;gap:20px;">
+      <div>
+        <div style="font-weight:600;color:var(--text);">${r.name} · <span style="color:var(--gold)">${'★'.repeat(r.stars)}</span></div>
+        <p style="color:var(--text-muted);font-size:.875rem;margin-top:8px;">"${r.text}"</p>
+        <span style="color:var(--text-muted);font-size:.78rem;">${r.date}</span>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px;flex-shrink:0;">
+        <button class="filter-btn" style="padding:6px 14px;font-size:.75rem;" onclick="showToast('⭐ Review featured!')">Feature</button>
+        <button class="filter-btn" style="padding:6px 14px;font-size:.75rem;color:#E74C3C;" onclick="showToast('Review hidden')">Hide</button>
+      </div>
+    </div>`).join('');
+}
+
+// ─── SCROLL REVEAL ───
+function observeReveal() {
+  const els = document.querySelectorAll('.reveal:not(.visible)');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if(e.isIntersecting) {
+        e.target.classList.add('visible');
+        obs.unobserve(e.target);
+      }
+    });
+  }, {threshold: 0.12});
+  els.forEach(el => obs.observe(el));
+}
+
+// ─── INIT ───
+renderMenu();
+renderReviews();
+renderFAQ();
+observeReveal();
+
+// Set min date for reservation
+const today = new Date().toISOString().split('T')[0];
+document.getElementById('resDate').min = today;
+document.getElementById('resDate').value = today;
+</script>
+</body>
+</html>

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NUAMAH'S KITCHEN Admin</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    body {
+      background: #111827;
+      color: white;
+      font-family: Arial, sans-serif;
+    }
+  </style>
+</head>
+<body class="p-6">
+
+  <div class="max-w-5xl mx-auto">
+
+    <h1 class="text-4xl font-bold mb-6 text-yellow-400">
+      NUAMAH'S KITCHEN Admin Panel
+    </h1>
+
+    <div class="bg-gray-900 p-6 rounded-2xl mb-8 shadow-lg">
+
+      <input id="name" type="text" placeholder="Food Name"
+        class="w-full mb-4 p-3 rounded bg-gray-800 border border-gray-700">
+
+      <input id="price" type="number" placeholder="Price (GHS)"
+        class="w-full mb-4 p-3 rounded bg-gray-800 border border-gray-700">
+
+      <input id="image" type="text" placeholder="Image URL"
+        class="w-full mb-4 p-3 rounded bg-gray-800 border border-gray-700">
+
+      <select id="category"
+        class="w-full mb-4 p-3 rounded bg-gray-800 border border-gray-700">
+        <option>Rice</option>
+        <option>Drinks</option>
+        <option>Soup</option>
+        <option>Special</option>
+      </select>
+
+      <button onclick="saveItem()"
+        class="bg-yellow-500 hover:bg-yellow-600 text-black px-6 py-3 rounded-xl font-bold">
+        Save Menu Item
+      </button>
+
+    </div>
+
+    <div id="menuList" class="grid md:grid-cols-2 gap-6"></div>
+
+  </div>
+
+<script>
+
+let editId = null;
+
+function getMenu() {
+  return JSON.parse(localStorage.getItem('nuamah_menu')) || [];
+}
+
+function saveMenu(menu) {
+  localStorage.setItem('nuamah_menu', JSON.stringify(menu));
+}
+
+function renderMenu() {
+
+  const menu = getMenu();
+  const menuList = document.getElementById('menuList');
+
+  menuList.innerHTML = '';
+
+  if(menu.length === 0) {
+    menuList.innerHTML = `
+      <div class="text-gray-400 text-xl">
+        No menu items added yet.
+      </div>
+    `;
+    return;
+  }
+
+  menu.forEach(item => {
+
+    menuList.innerHTML += `
+      <div class="bg-gray-900 rounded-2xl overflow-hidden shadow-lg">
+
+        <img src="${item.image}" 
+          class="w-full h-52 object-cover">
+
+        <div class="p-5">
+
+          <h2 class="text-2xl font-bold mb-2 text-yellow-400">
+            ${item.name}
+          </h2>
+
+          <p class="mb-2">Category: ${item.category}</p>
+
+          <p class="text-xl mb-4">GHS ${item.price}</p>
+
+          <div class="flex gap-3">
+
+            <button onclick="editItem(${item.id})"
+              class="bg-blue-500 px-4 py-2 rounded-lg">
+              Edit
+            </button>
+
+            <button onclick="deleteItem(${item.id})"
+              class="bg-red-500 px-4 py-2 rounded-lg">
+              Delete
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+    `;
+
+  });
+
+}
+
+function saveItem() {
+
+  const name = document.getElementById('name').value;
+  const price = document.getElementById('price').value;
+  const image = document.getElementById('image').value;
+  const category = document.getElementById('category').value;
+
+  if(!name || !price || !image) {
+    alert('Please fill all fields');
+    return;
+  }
+
+  let menu = getMenu();
+
+  if(editId) {
+
+    menu = menu.map(item => {
+      if(item.id === editId) {
+        return {
+          ...item,
+          name,
+          price,
+          image,
+          category
+        }
+      }
+      return item;
+    });
+
+    editId = null;
+
+  } else {
+
+    menu.push({
+      id: Date.now(),
+      name,
+      price,
+      image,
+      category
+    });
+
+  }
+
+  saveMenu(menu);
+
+  document.getElementById('name').value = '';
+  document.getElementById('price').value = '';
+  document.getElementById('image').value = '';
+
+  renderMenu();
+
+}
+
+function editItem(id) {
+
+  const menu = getMenu();
+
+  const item = menu.find(i => i.id === id);
+
+  if(!item) return;
+
+  document.getElementById('name').value = item.name;
+  document.getElementById('price').value = item.price;
+  document.getElementById('image').value = item.image;
+  document.getElementById('category').value = item.category;
+
+  editId = id;
+
+  window.scrollTo({
+    top: 0,
+    behavior: 'smooth'
+  });
+
+}
+
+function deleteItem(id) {
+
+  const confirmDelete = confirm('Delete this menu item?');
+
+  if(!confirmDelete) return;
+
+  let menu = getMenu();
+
+  menu = menu.filter(item => item.id !== id);
+
+  saveMenu(menu);
+
+  renderMenu();
+
+}
+
+renderMenu();
+
+</script>
+
+</body>
+</html>
